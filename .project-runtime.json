@@ -1,0 +1,59 @@
+{
+  "language": "HTML + Python",
+  "project_shape": "fullstack",
+  "source_extensions": [
+    ".py",
+    ".html",
+    ".css",
+    ".js"
+  ],
+  "testing": "deferred",
+  "build_command": "python3 -m compileall -q chronocable tools",
+  "run_command": "python3 -m chronocable",
+  "workflow_checks": [
+    {
+      "workflow_id": "ingest",
+      "command": "python3 -m tools.observe ingest"
+    },
+    {
+      "workflow_id": "estimate",
+      "command": "python3 -m tools.observe estimate"
+    },
+    {
+      "workflow_id": "source",
+      "command": "python3 -m tools.observe source"
+    },
+    {
+      "workflow_id": "agree",
+      "command": "python3 -m tools.observe agree"
+    },
+    {
+      "workflow_id": "replay",
+      "command": "python3 -m tools.observe replay"
+    },
+    {
+      "workflow_id": "compare",
+      "command": "python3 -m tools.observe compare"
+    },
+    {
+      "workflow_id": "explain",
+      "command": "python3 -m tools.observe explain"
+    },
+    {
+      "workflow_id": "outage",
+      "command": "python3 -m tools.observe outage"
+    },
+    {
+      "workflow_id": "seal",
+      "command": "python3 -m tools.observe seal"
+    },
+    {
+      "workflow_id": "restore",
+      "command": "python3 -m tools.observe restore"
+    },
+    {
+      "workflow_id": "handoff",
+      "command": "python3 -m tools.observe handoff"
+    }
+  ]
+}

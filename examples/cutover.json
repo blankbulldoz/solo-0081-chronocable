@@ -1,0 +1,183 @@
+{
+  "format": 1,
+  "label": "北汊链路切换录制",
+  "horizon": 45,
+  "peers": [
+    {
+      "id": "reed",
+      "label": "芦湾",
+      "upstream": "delta",
+      "link": "west"
+    },
+    {
+      "id": "ford",
+      "label": "浅滩",
+      "upstream": "delta",
+      "link": "east"
+    },
+    {
+      "id": "mole",
+      "label": "石堤",
+      "upstream": "ridge",
+      "link": "east"
+    },
+    {
+      "id": "buoy",
+      "label": "锚标",
+      "upstream": "islet",
+      "link": "south"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "reed-1",
+      "source": "reed",
+      "at": 1,
+      "status": "reply",
+      "t1": 101000,
+      "t2": 101015,
+      "t3": 101017,
+      "t4": 101008,
+      "upstream_error": 1
+    },
+    {
+      "id": "ford-1",
+      "source": "ford",
+      "at": 1,
+      "status": "reply",
+      "t1": 101000,
+      "t2": 101016,
+      "t3": 101018,
+      "t4": 101011,
+      "upstream_error": 1
+    },
+    {
+      "id": "mole-1",
+      "source": "mole",
+      "at": 1,
+      "status": "reply",
+      "t1": 101000,
+      "t2": 101018,
+      "t3": 101020,
+      "t4": 101010,
+      "upstream_error": 1
+    },
+    {
+      "id": "buoy-1",
+      "source": "buoy",
+      "at": 1,
+      "status": "reply",
+      "t1": 101000,
+      "t2": 101086,
+      "t3": 101088,
+      "t4": 101007,
+      "upstream_error": 1
+    },
+    {
+      "id": "reed-4",
+      "source": "reed",
+      "at": 4,
+      "status": "reply",
+      "t1": 104000,
+      "t2": 104015,
+      "t3": 104017,
+      "t4": 104008,
+      "upstream_error": 1
+    },
+    {
+      "id": "ford-4",
+      "source": "ford",
+      "at": 4,
+      "status": "reply",
+      "t1": 104000,
+      "t2": 104016,
+      "t3": 104018,
+      "t4": 104011,
+      "upstream_error": 1
+    },
+    {
+      "id": "mole-4",
+      "source": "mole",
+      "at": 4,
+      "status": "reply",
+      "t1": 104000,
+      "t2": 104018,
+      "t3": 104020,
+      "t4": 104010,
+      "upstream_error": 1
+    },
+    {
+      "id": "buoy-4",
+      "source": "buoy",
+      "at": 4,
+      "status": "reply",
+      "t1": 104000,
+      "t2": 104086,
+      "t3": 104088,
+      "t4": 104007,
+      "upstream_error": 1
+    },
+    {
+      "id": "reed-24",
+      "source": "reed",
+      "at": 24,
+      "status": "reply",
+      "t1": 124000,
+      "t2": 124000,
+      "t3": 124002,
+      "t4": 124002,
+      "upstream_error": 0
+    },
+    {
+      "id": "mole-24",
+      "source": "mole",
+      "at": 24,
+      "status": "reply",
+      "t1": 124000,
+      "t2": 124000,
+      "t3": 124002,
+      "t4": 124002,
+      "upstream_error": 0
+    },
+    {
+      "id": "ford-24",
+      "source": "ford",
+      "at": 24,
+      "status": "reply",
+      "t1": 124000,
+      "t2": 124002,
+      "t3": 124004,
+      "t4": 124005,
+      "upstream_error": 1
+    },
+    {
+      "id": "buoy-24",
+      "source": "buoy",
+      "at": 24,
+      "status": "unsynchronized"
+    },
+    {
+      "id": "mole-11",
+      "source": "mole",
+      "at": 11,
+      "status": "timeout"
+    },
+    {
+      "id": "reed-12",
+      "source": "reed",
+      "at": 12,
+      "status": "timeout"
+    },
+    {
+      "id": "buoy-12",
+      "source": "buoy",
+      "at": 12,
+      "status": "reply",
+      "t1": 5000,
+      "t2": 9000,
+      "t3": 9010,
+      "t4": 5002,
+      "upstream_error": 1
+    }
+  ]
+}

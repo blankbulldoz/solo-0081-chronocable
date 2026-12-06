@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>时缆 · 网络授时复核</title>
+  <link rel="stylesheet" href="/assets/layout.css">
+  <link rel="stylesheet" href="/assets/signal.css">
+  <script type="module" src="/assets/workbench.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">±</span><strong>时缆</strong><span>网络授时复核</span></div>
+    <div class="mast-actions"><button id="example" type="button">载入示例</button><label class="upload">导入录制<input type="file" id="capture-file" accept=".json,application/json"></label></div>
+  </header>
+  <main>
+    <section class="topline" aria-labelledby="capture-title">
+      <div><p class="kicker">授时录制</p><h1 id="capture-title">选择一份录制</h1><div id="capture-summary" class="muted"></div></div>
+      <label class="record-select">已导入录制<select id="capture-list"><option value="">选择录制</option></select></label>
+    </section>
+    <p id="status" class="notice" role="status" aria-live="polite"></p>
+    <div class="workbench">
+      <aside class="rail">
+        <form id="controls" class="pane">
+          <h2>回放策略</h2>
+          <div id="policy" class="policy"></div>
+          <label class="tick-field">观测刻度<input name="ticks" id="ticks" value="1, 4, 8, 13, 17, 23, 25, 29, 34, 40, 45" required></label>
+          <button type="submit" class="primary">计算回放</button>
+          <details><summary>对照另一套策略</summary><div id="alternate" class="policy"></div><button id="compare" type="button">计算对照</button></details>
+        </form>
+        <section class="pane handoff"><h2>复核交接</h2><div class="handoff-actions"><a id="bundle" aria-disabled="true">封存复核件</a><a id="report" aria-disabled="true">导出刻度 CSV</a><label class="upload">复算外来复核件<input type="file" id="verify-file" accept=".json,application/json"></label></div></section>
+      </aside>
+      <div class="main-track">
+        <section class="pane timeline" aria-labelledby="timeline-heading">
+          <div class="section-heading"><h2 id="timeline-heading">锁定轨迹</h2><div class="legend"><span class="locked">锁定</span><span class="holding">保持</span><span class="unavailable">无有效界</span></div></div>
+          <div id="timeline" class="tick-strip" aria-label="选择回放刻度"></div>
+          <div id="gaps" class="gaps"></div>
+        </section>
+        <section class="pane proof" aria-labelledby="proof-heading">
+          <div class="section-heading"><h2 id="proof-heading">偏移证据</h2><span id="frame-stamp" class="stamp"></span></div>
+          <div id="result" class="result"><p class="muted">载入示例或选择录制后查看回放证据。</p></div>
+          <div id="plot"></div>
+          <div id="source-table"></div>
+          <section id="exchange" class="exchange" hidden aria-label="交换原始证据"></section>
+        </section>
+        <section id="comparison" class="pane" hidden aria-label="策略差异"></section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

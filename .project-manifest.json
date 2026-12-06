@@ -1,0 +1,329 @@
+{
+  "name": "solo-0081-chronocable",
+  "project_shape": "fullstack",
+  "language": "HTML + Python",
+  "modules": [
+    {
+      "id": "api",
+      "name": "api",
+      "responsibility": "接收浏览器和 JSON 客户端请求，映射输入和结果",
+      "paths": [
+        "chronocable/routes.py",
+        "chronocable/server.py",
+        "chronocable/service.py",
+        "chronocable/pages.py"
+      ]
+    },
+    {
+      "id": "intake",
+      "name": "intake",
+      "responsibility": "归一化交换、来源身份与录制边界",
+      "paths": [
+        "chronocable/recording.py",
+        "chronocable/peers.py",
+        "chronocable/exchanges.py",
+        "chronocable/values.py"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "history",
+      "responsibility": "保存内容地址下的录制和决策，原子接收复核件",
+      "paths": [
+        "chronocable/store.py",
+        "chronocable/captures.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ]
+    },
+    {
+      "id": "signal",
+      "name": "signal",
+      "responsibility": "计算单次交换偏移、误差界与有效窗口",
+      "paths": [
+        "chronocable/measurement.py",
+        "chronocable/filtering.py",
+        "chronocable/indexing.py",
+        "chronocable/intervals.py"
+      ]
+    },
+    {
+      "id": "selection",
+      "name": "selection",
+      "responsibility": "对独立上游计票，导出闭区间峰值及见证",
+      "paths": [
+        "chronocable/quorum.py",
+        "chronocable/witnesses.py"
+      ]
+    },
+    {
+      "id": "clock",
+      "name": "clock",
+      "responsibility": "按策略推进获取、锁定、保持和失步",
+      "paths": [
+        "chronocable/policy.py",
+        "chronocable/timeline.py",
+        "chronocable/discipline.py",
+        "chronocable/replay.py"
+      ]
+    },
+    {
+      "id": "review",
+      "name": "review",
+      "responsibility": "对齐并解释复核结果，归并失锁区间",
+      "paths": [
+        "chronocable/compare.py",
+        "chronocable/evidence.py",
+        "chronocable/gaps.py"
+      ]
+    },
+    {
+      "id": "handoff",
+      "name": "handoff",
+      "responsibility": "封存、独立复算并导出刻度明细",
+      "paths": [
+        "chronocable/bundle.py",
+        "chronocable/reports.py"
+      ]
+    },
+    {
+      "id": "browser",
+      "name": "browser",
+      "responsibility": "呈现窗口、区间、刻度及策略操作",
+      "paths": [
+        "web/index.html",
+        "web/workbench.js",
+        "web/proof.js",
+        "web/strip.js"
+      ]
+    }
+  ],
+  "workflows": [
+    {
+      "id": "ingest",
+      "name": "导入四时间戳录制",
+      "entry": "POST /api/captures",
+      "success": "规整来源、上游和链路标签，保存内容寻址的录制",
+      "failure": "拒绝重复采样身份与非法元数据",
+      "verification": "python3 -m tools.observe ingest",
+      "module_ids": [
+        "api",
+        "intake",
+        "history"
+      ],
+      "steps": [
+        "从 POST /api/captures 处理公开请求",
+        "规整来源、上游和链路标签，保存内容寻址的录制"
+      ]
+    },
+    {
+      "id": "estimate",
+      "name": "复核单次交换",
+      "entry": "GET /api/exchange",
+      "success": "展示时间戳四元组和往返延时、偏移、误差界",
+      "failure": "不完整交换保持明确的无测量状态",
+      "verification": "python3 -m tools.observe estimate",
+      "module_ids": [
+        "api",
+        "history",
+        "signal"
+      ],
+      "steps": [
+        "从 GET /api/exchange 处理公开请求",
+        "展示时间戳四元组和往返延时、偏移、误差界"
+      ]
+    },
+    {
+      "id": "source",
+      "name": "回看到站时间源过滤",
+      "entry": "GET /api/source",
+      "success": "计算决策刻度内的在窗、过期、拒绝及被选证据",
+      "failure": "晚于观测刻度的采样与已退出窗口的低延时证据不能抢占",
+      "verification": "python3 -m tools.observe source",
+      "module_ids": [
+        "api",
+        "history",
+        "signal",
+        "clock"
+      ],
+      "steps": [
+        "从 GET /api/source 处理公开请求",
+        "计算决策刻度内的在窗、过期、拒绝及被选证据"
+      ]
+    },
+    {
+      "id": "agree",
+      "name": "核验时间源法定交集",
+      "entry": "GET /api/decision",
+      "success": "计算区间重叠及独立上游见证",
+      "failure": "同源相关副本不能凑足法定票，重叠峰不唯一须弃权",
+      "verification": "python3 -m tools.observe agree",
+      "module_ids": [
+        "api",
+        "signal",
+        "selection",
+        "clock"
+      ],
+      "steps": [
+        "从 GET /api/decision 处理公开请求",
+        "计算区间重叠及独立上游见证"
+      ]
+    },
+    {
+      "id": "replay",
+      "name": "重放锁定状态",
+      "entry": "POST /api/replay",
+      "success": "按显式刻度回放获取、锁定、保持及无同步状态",
+      "failure": "断证时只扩大旧误差界并执行保持时限",
+      "verification": "python3 -m tools.observe replay",
+      "module_ids": [
+        "api",
+        "history",
+        "signal",
+        "selection",
+        "clock"
+      ],
+      "steps": [
+        "从 POST /api/replay 处理公开请求",
+        "按显式刻度回放获取、锁定、保持及无同步状态"
+      ]
+    },
+    {
+      "id": "compare",
+      "name": "比较两种授时策略",
+      "entry": "POST /api/compare",
+      "success": "对齐两个策略在同一观测刻度的决策变化",
+      "failure": "要求使用同一录制，拒绝越界窗口",
+      "verification": "python3 -m tools.observe compare",
+      "module_ids": [
+        "api",
+        "history",
+        "signal",
+        "clock",
+        "review"
+      ],
+      "steps": [
+        "从 POST /api/compare 处理公开请求",
+        "对齐两个策略在同一观测刻度的决策变化"
+      ]
+    },
+    {
+      "id": "explain",
+      "name": "追查状态迁移来源",
+      "entry": "GET /api/evidence",
+      "success": "关联本轮见证与旧锁定来源，解释保持与锁定差异",
+      "failure": "未知刻度不得映射到邻近刻度",
+      "verification": "python3 -m tools.observe explain",
+      "module_ids": [
+        "api",
+        "history",
+        "signal",
+        "review"
+      ],
+      "steps": [
+        "从 GET /api/evidence 处理公开请求",
+        "关联本轮见证与旧锁定来源，解释保持与锁定差异"
+      ]
+    },
+    {
+      "id": "outage",
+      "name": "复核失锁及候选恢复区间",
+      "entry": "GET /api/gaps",
+      "success": "合并回放中的保持与失步跨度并标记恢复",
+      "failure": "窗口终止处的未恢复失锁保持为右删失",
+      "verification": "python3 -m tools.observe outage",
+      "module_ids": [
+        "api",
+        "history",
+        "review",
+        "clock"
+      ],
+      "steps": [
+        "从 GET /api/gaps 处理公开请求",
+        "合并回放中的保持与失步跨度并标记恢复"
+      ]
+    },
+    {
+      "id": "seal",
+      "name": "封存可回算复核件",
+      "entry": "GET /api/bundle",
+      "success": "冻结录制、策略和结果指纹",
+      "failure": "没有对应回放不能封存",
+      "verification": "python3 -m tools.observe seal",
+      "module_ids": [
+        "api",
+        "history",
+        "handoff"
+      ],
+      "steps": [
+        "从 GET /api/bundle 处理公开请求",
+        "冻结录制、策略和结果指纹"
+      ]
+    },
+    {
+      "id": "restore",
+      "name": "跨实例核验复核件",
+      "entry": "POST /api/verify",
+      "success": "完整计算并验证指纹与结果一致后导入",
+      "failure": "被改写的结果或输入不能写入实例",
+      "verification": "python3 -m tools.observe restore",
+      "module_ids": [
+        "api",
+        "intake",
+        "history",
+        "selection",
+        "clock",
+        "handoff"
+      ],
+      "steps": [
+        "从 POST /api/verify 处理公开请求",
+        "完整计算并验证指纹与结果一致后导入"
+      ]
+    },
+    {
+      "id": "handoff",
+      "name": "导出可追溯刻度明细",
+      "entry": "GET /api/report",
+      "success": "按刻度导出状态、来源、区间及证据年龄",
+      "failure": "保留空测量与零偏移的差异",
+      "verification": "python3 -m tools.observe handoff",
+      "module_ids": [
+        "api",
+        "history",
+        "handoff"
+      ],
+      "steps": [
+        "从 GET /api/report 处理公开请求",
+        "按刻度导出状态、来源、区间及证据年龄"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "time_semantics",
+      "state_machine",
+      "batch_transaction",
+      "versioning_audit",
+      "error_propagation",
+      "policy_rules",
+      "export_freeze",
+      "snapshot_consistency",
+      "lineage",
+      "ranking_reorder",
+      "idempotency"
+    ],
+    "evidence": {
+      "time_semantics": "比较收集刻度、样本年龄和锁定锚点年龄",
+      "state_machine": "推进入锁、保持及失步状态",
+      "batch_transaction": "在通过完整复算后共同写录制和回放",
+      "versioning_audit": "按版本解析录制和封存件并核对指纹",
+      "error_propagation": "在 HTTP 区分无效请求和无该证据",
+      "policy_rules": "相关域去重与阈值比较",
+      "export_freeze": "冻结重放结论和原始输入",
+      "snapshot_consistency": "独立重算后校验完整封存结论",
+      "lineage": "从当轮状态追溯旧锚点见证原始时间戳",
+      "ranking_reorder": "按延时、收集时刻和交换身份选样",
+      "idempotency": "归一化后同一录制或回放复用内容地址"
+    }
+  }
+}

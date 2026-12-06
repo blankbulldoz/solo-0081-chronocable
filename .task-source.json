@@ -1,0 +1,2915 @@
+{
+  "task_source_schema_version": 1,
+  "cc_feedback_profile": "cc-feedback-2611",
+  "project_domain": "基础设施",
+  "project_subdirection": "网络相关",
+  "supported_task_types": [
+    "功能开发",
+    "代码重构",
+    "功能优化",
+    "质量保障",
+    "项目维护",
+    "技术讨论",
+    "问题排查与诊断",
+    "部署运维"
+  ],
+  "type_coverage": {
+    "功能开发": {
+      "status": "supported",
+      "reason": "已有测量、窗口、上游域、回放证据，可支持标定、维护中断演练、探测排期和无跳变移交等新交付。",
+      "source_anchors": [
+        "chronocable/exchanges.py",
+        "chronocable/measurement.py",
+        "chronocable/indexing.py",
+        "chronocable/filtering.py",
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ]
+    },
+    "Bugfix": {
+      "status": "no_verified_defect",
+      "reason": "已核对示例的正常路径、记录拒绝、同域、零值、保持及复核完整性，未确认需要保留的真实缺陷。",
+      "source_anchors": [
+        "chronocable/measurement.py",
+        "chronocable/indexing.py",
+        "chronocable/quorum.py",
+        "chronocable/intervals.py",
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ]
+    },
+    "代码重构": {
+      "status": "supported",
+      "reason": "来源窗口需要同时服务顺序重放和任意刻度证据，存在重组访问责任且保持历史结论的空间。",
+      "source_anchors": [
+        "chronocable/indexing.py",
+        "chronocable/filtering.py",
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ]
+    },
+    "功能优化": {
+      "status": "supported",
+      "reason": "在用来源窗口、锁定解释及策略对照可迭代其历史行为。",
+      "source_anchors": [
+        "chronocable/indexing.py",
+        "chronocable/filtering.py",
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py",
+        "chronocable/compare.py",
+        "chronocable/service.py"
+      ]
+    },
+    "依赖升级与迁移": {
+      "status": "unsupported",
+      "reason": "基线仅依赖 Python 标准库，输入和复核件只有一种格式，未验证新旧实现并行迁移目标。",
+      "source_anchors": [
+        "chronocable/recording.py",
+        "chronocable/captures.py",
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ]
+    },
+    "质量保障": {
+      "status": "supported",
+      "reason": "闭区间的边界和相关域去重需要独立于现有实现的验证依据，可沿公共回放和持久证据观察。",
+      "source_anchors": [
+        "chronocable/witnesses.py",
+        "chronocable/quorum.py",
+        "chronocable/intervals.py",
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py"
+      ]
+    },
+    "项目维护": {
+      "status": "supported",
+      "reason": "可围绕复核交接制定证据有效性维护交付，摘要通过与授时有效是独立判据。",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py",
+        "chronocable/service.py",
+        "chronocable/store.py",
+        "chronocable/reports.py"
+      ]
+    },
+    "技术讨论": {
+      "status": "supported",
+      "reason": "旧锚点初始幅宽、年龄及漂移共同约束不同消费者的保持承诺。",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/evidence.py",
+        "chronocable/intervals.py",
+        "chronocable/gaps.py"
+      ]
+    },
+    "问题排查与诊断": {
+      "status": "supported",
+      "reason": "可以用同一录制的采样年龄、窗内失败和相关域票数解释为何没有刷新。",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/policy.py",
+        "chronocable/witnesses.py",
+        "chronocable/quorum.py",
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ]
+    },
+    "部署运维": {
+      "status": "supported",
+      "reason": "可在隔离、可运行的双实例验证切换后的录制身份、复核和历史授时状态。",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py",
+        "chronocable/service.py",
+        "chronocable/store.py",
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py"
+      ]
+    },
+    "泛Agent需求": {
+      "status": "unsupported",
+      "reason": "现有证据足以支持技术复核，未形成可验证且超出常规已有交接导出的独立跨资源主交付。",
+      "source_anchors": [
+        "chronocable/gaps.py",
+        "chronocable/discipline.py",
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py",
+        "chronocable/reports.py"
+      ]
+    }
+  },
+  "prompt_contract": {
+    "schema_version": 1,
+    "mode": "integrated",
+    "baseline_tier": "deep-task-ready",
+    "generation_scope": {
+      "mode": "all_supported"
+    },
+    "maximum_project_prompts": 10,
+    "minimum_active_prompts": {},
+    "minimum_anchors": {
+      "功能开发": 15,
+      "功能优化": 15,
+      "质量保障": 15,
+      "技术讨论": 15,
+      "代码重构": 15
+    },
+    "capacity_floor": {
+      "modules": 8,
+      "workflows": 10,
+      "mechanisms": 8,
+      "entities": 8,
+      "state_machines": 5,
+      "extension_seams": 12,
+      "tension_points": 10
+    }
+  },
+  "entities": [
+    {
+      "id": "recording",
+      "label": "录制",
+      "relations": [
+        "recording.observed_in.ingest"
+      ],
+      "invariants": [
+        "乱序输入得到同一摘要"
+      ]
+    },
+    {
+      "id": "peer",
+      "label": "来源",
+      "relations": [
+        "peer.observed_in.ingest"
+      ],
+      "invariants": [
+        "采样引用存在且持有相关域和链路标签"
+      ]
+    },
+    {
+      "id": "exchange",
+      "label": "交换",
+      "relations": [
+        "exchange.observed_in.estimate"
+      ],
+      "invariants": [
+        "客户端与服务端各自单调，域间时间可错开"
+      ]
+    },
+    {
+      "id": "measurement",
+      "label": "测量",
+      "relations": [
+        "measurement.observed_in.estimate"
+      ],
+      "invariants": [
+        "无响应、未同步和负往返各留明确状态"
+      ]
+    },
+    {
+      "id": "window",
+      "label": "窗口",
+      "relations": [
+        "window.observed_in.source"
+      ],
+      "invariants": [
+        "同刻稳定排序，未来样本不参与"
+      ]
+    },
+    {
+      "id": "eligibility",
+      "label": "资格",
+      "relations": [
+        "eligibility.observed_in.source"
+      ],
+      "invariants": [
+        "年龄等于上限即退出"
+      ]
+    },
+    {
+      "id": "representative",
+      "label": "代表交换",
+      "relations": [
+        "representative.observed_in.source"
+      ],
+      "invariants": [
+        "同延时取更新的交换，失败也占窗口"
+      ]
+    },
+    {
+      "id": "witness",
+      "label": "见证",
+      "relations": [
+        "witness.observed_in.agree"
+      ],
+      "invariants": [
+        "同一相关域每点最多一票"
+      ]
+    },
+    {
+      "id": "consensus",
+      "label": "候选共识",
+      "relations": [
+        "consensus.observed_in.agree"
+      ],
+      "invariants": [
+        "多个分离峰值弃权，合法单点不丢"
+      ]
+    },
+    {
+      "id": "trajectory",
+      "label": "轨迹",
+      "relations": [
+        "trajectory.observed_in.replay"
+      ],
+      "invariants": [
+        "显式观测刻度驱动连续获取门槛"
+      ]
+    },
+    {
+      "id": "anchor",
+      "label": "锁定锚点",
+      "relations": [
+        "anchor.observed_in.explain"
+      ],
+      "invariants": [
+        "当轮候选为空时锚点证据保持原归属"
+      ]
+    },
+    {
+      "id": "bound",
+      "label": "授时界",
+      "relations": [
+        "bound.observed_in.replay"
+      ],
+      "invariants": [
+        "保持误差按距旧锚点的刻度扩大"
+      ]
+    },
+    {
+      "id": "diff",
+      "label": "策略差异",
+      "relations": [
+        "diff.observed_in.compare"
+      ],
+      "invariants": [
+        "相同刻度分别比较候选、状态及实际授时界"
+      ]
+    },
+    {
+      "id": "outage",
+      "label": "失锁段",
+      "relations": [
+        "outage.observed_in.outage"
+      ],
+      "invariants": [
+        "观测截止不凭空给出恢复时刻"
+      ]
+    },
+    {
+      "id": "frozen",
+      "label": "复核件",
+      "relations": [
+        "frozen.observed_in.seal"
+      ],
+      "invariants": [
+        "规范化输入和结果都参与摘要"
+      ]
+    },
+    {
+      "id": "receipt",
+      "label": "验算回执",
+      "relations": [
+        "receipt.observed_in.restore"
+      ],
+      "invariants": [
+        "完整计算一致才共同保存录制与回放"
+      ]
+    },
+    {
+      "id": "row",
+      "label": "刻度明细",
+      "relations": [
+        "row.observed_in.handoff"
+      ],
+      "invariants": [
+        "未授时为空值，零偏移是数值"
+      ]
+    }
+  ],
+  "state_machines": [
+    {
+      "subject": "trajectory",
+      "states": [
+        "seeking",
+        "acquiring",
+        "locked",
+        "holding",
+        "unsynchronized"
+      ],
+      "transitions": [
+        "seeking->acquiring",
+        "acquiring->locked",
+        "locked->holding",
+        "locked->unsynchronized",
+        "holding->locked",
+        "holding->unsynchronized",
+        "unsynchronized->acquiring"
+      ],
+      "invariants": [
+        "没有共识时获取计数清零"
+      ]
+    },
+    {
+      "subject": "eligibility",
+      "states": [
+        "future",
+        "eligible",
+        "stale",
+        "evicted"
+      ],
+      "transitions": [
+        "future->eligible",
+        "eligible->stale",
+        "eligible->evicted",
+        "stale->evicted"
+      ],
+      "invariants": [
+        "可用交换在递增回放中永不年轻化"
+      ]
+    },
+    {
+      "subject": "anchor",
+      "states": [
+        "absent",
+        "current",
+        "aging",
+        "expired"
+      ],
+      "transitions": [
+        "absent->current",
+        "current->aging",
+        "aging->current",
+        "aging->expired",
+        "expired->current"
+      ],
+      "invariants": [
+        "旧锚点过期后仅保留历史证据"
+      ]
+    },
+    {
+      "subject": "outage",
+      "states": [
+        "not_observed",
+        "open",
+        "recovered",
+        "right_censored"
+      ],
+      "transitions": [
+        "not_observed->open",
+        "open->recovered",
+        "open->right_censored"
+      ],
+      "invariants": [
+        "已关闭段必须观察到锁定帧"
+      ]
+    },
+    {
+      "subject": "receipt",
+      "states": [
+        "received",
+        "rejected",
+        "verified",
+        "persisted"
+      ],
+      "transitions": [
+        "received->rejected",
+        "received->verified",
+        "verified->persisted"
+      ],
+      "invariants": [
+        "独立重放匹配后原子保存"
+      ]
+    }
+  ],
+  "capability_families": [
+    {
+      "family": "录制",
+      "occupied_by": [
+        "recording"
+      ],
+      "available": true
+    },
+    {
+      "family": "来源",
+      "occupied_by": [
+        "peer"
+      ],
+      "available": true
+    },
+    {
+      "family": "交换",
+      "occupied_by": [
+        "exchange"
+      ],
+      "available": true
+    },
+    {
+      "family": "测量",
+      "occupied_by": [
+        "measurement"
+      ],
+      "available": true
+    },
+    {
+      "family": "窗口",
+      "occupied_by": [
+        "window"
+      ],
+      "available": true
+    },
+    {
+      "family": "资格",
+      "occupied_by": [
+        "eligibility"
+      ],
+      "available": true
+    },
+    {
+      "family": "代表交换",
+      "occupied_by": [
+        "representative"
+      ],
+      "available": true
+    },
+    {
+      "family": "见证",
+      "occupied_by": [
+        "witness"
+      ],
+      "available": true
+    },
+    {
+      "family": "候选共识",
+      "occupied_by": [
+        "consensus"
+      ],
+      "available": true
+    },
+    {
+      "family": "轨迹",
+      "occupied_by": [
+        "trajectory"
+      ],
+      "available": true
+    },
+    {
+      "family": "锁定锚点",
+      "occupied_by": [
+        "anchor"
+      ],
+      "available": true
+    },
+    {
+      "family": "授时界",
+      "occupied_by": [
+        "bound"
+      ],
+      "available": true
+    },
+    {
+      "family": "策略差异",
+      "occupied_by": [
+        "diff"
+      ],
+      "available": true
+    },
+    {
+      "family": "失锁段",
+      "occupied_by": [
+        "outage"
+      ],
+      "available": true
+    },
+    {
+      "family": "复核件",
+      "occupied_by": [
+        "frozen"
+      ],
+      "available": true
+    },
+    {
+      "family": "验算回执",
+      "occupied_by": [
+        "receipt"
+      ],
+      "available": true
+    },
+    {
+      "family": "刻度明细",
+      "occupied_by": [
+        "row"
+      ],
+      "available": true
+    }
+  ],
+  "extension_seams": [
+    {
+      "id": "recording",
+      "anchor": "录制 · chronocable/recording.py",
+      "entry": "POST /api/captures",
+      "distinct_outcome": "引入不同采集域的观测对齐证据",
+      "mechanism": "versioning_audit"
+    },
+    {
+      "id": "peer",
+      "anchor": "来源 · chronocable/peers.py",
+      "entry": "POST /api/captures",
+      "distinct_outcome": "按共享链路规划探测槽位",
+      "mechanism": "resource_lifecycle"
+    },
+    {
+      "id": "exchange",
+      "anchor": "交换 · chronocable/exchanges.py",
+      "entry": "GET /api/exchange",
+      "distinct_outcome": "用前后向标定收紧单次交换偏移界",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "measurement",
+      "anchor": "测量 · chronocable/measurement.py",
+      "entry": "GET /api/exchange",
+      "distinct_outcome": "生成测量残差和标定冲突理据",
+      "mechanism": "error_propagation"
+    },
+    {
+      "id": "window",
+      "anchor": "窗口 · chronocable/indexing.py",
+      "entry": "GET /api/source",
+      "distinct_outcome": "输出带窗内机会约束的采样计划",
+      "mechanism": "ranking_reorder"
+    },
+    {
+      "id": "eligibility",
+      "anchor": "资格 · chronocable/filtering.py",
+      "entry": "GET /api/source",
+      "distinct_outcome": "估计下一个刷新刻度与独立域保鲜收益",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "representative",
+      "anchor": "代表交换 · chronocable/filtering.py",
+      "entry": "GET /api/source",
+      "distinct_outcome": "评估测量候选变化对维护时间窗口的敏感程度",
+      "mechanism": "ranking_reorder"
+    },
+    {
+      "id": "witness",
+      "anchor": "见证 · chronocable/witnesses.py",
+      "entry": "GET /api/decision",
+      "distinct_outcome": "按上游与链路中断约束做维护演练",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "consensus",
+      "anchor": "候选共识 · chronocable/quorum.py",
+      "entry": "GET /api/decision",
+      "distinct_outcome": "为可行授时界之间生成无跳变移交轨迹",
+      "mechanism": "policy_rules"
+    },
+    {
+      "id": "trajectory",
+      "anchor": "轨迹 · chronocable/timeline.py",
+      "entry": "POST /api/replay",
+      "distinct_outcome": "根据停用窗口计算最早失锁刻度",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "anchor",
+      "anchor": "锁定锚点 · chronocable/discipline.py",
+      "entry": "GET /api/evidence",
+      "distinct_outcome": "计算外部同步消费者可接受的保持预算",
+      "mechanism": "lineage"
+    },
+    {
+      "id": "bound",
+      "anchor": "授时界 · chronocable/discipline.py",
+      "entry": "POST /api/replay",
+      "distinct_outcome": "约束可执行调整轨迹的误差界",
+      "mechanism": "time_semantics"
+    },
+    {
+      "id": "diff",
+      "anchor": "策略差异 · chronocable/compare.py",
+      "entry": "POST /api/compare",
+      "distinct_outcome": "连接跨采集边界的对照区间",
+      "mechanism": "snapshot_consistency"
+    },
+    {
+      "id": "outage",
+      "anchor": "失锁段 · chronocable/gaps.py",
+      "entry": "GET /api/gaps",
+      "distinct_outcome": "用多个隔离情景寻找恢复所需独立证据",
+      "mechanism": "state_machine"
+    },
+    {
+      "id": "frozen",
+      "anchor": "复核件 · chronocable/bundle.py",
+      "entry": "GET /api/bundle",
+      "distinct_outcome": "生成可携带标定及录制关系的签收件",
+      "mechanism": "export_freeze"
+    },
+    {
+      "id": "receipt",
+      "anchor": "验算回执 · chronocable/bundle.py",
+      "entry": "POST /api/verify",
+      "distinct_outcome": "复算更换策略后的交接有效性",
+      "mechanism": "batch_transaction"
+    },
+    {
+      "id": "row",
+      "anchor": "刻度明细 · chronocable/reports.py",
+      "entry": "GET /api/report",
+      "distinct_outcome": "生成分时段的消费者可用性证据",
+      "mechanism": "lineage"
+    }
+  ],
+  "tension_points": [
+    {
+      "workflow_id": "ingest",
+      "description": "语义相同的交换可以乱序到达，重复身份会篡改窗口选样",
+      "observable_failure": "拒绝重复采样身份与非法元数据"
+    },
+    {
+      "workflow_id": "estimate",
+      "description": "客户端与服务端时钟不同，跨域绝对时间不能判定响应先后",
+      "observable_failure": "不完整交换保持明确的无测量状态"
+    },
+    {
+      "workflow_id": "source",
+      "description": "最低时延与证据新鲜度可能相反，失败也消耗来源窗口",
+      "observable_failure": "晚于观测刻度的采样与已退出窗口的低延时证据不能抢占"
+    },
+    {
+      "workflow_id": "agree",
+      "description": "多来源可共享上游，非相关源峰值也可能分成两个不相交区间",
+      "observable_failure": "同源相关副本不能凑足法定票，重叠峰不唯一须弃权"
+    },
+    {
+      "workflow_id": "replay",
+      "description": "没有候选时保持旧锚点，但越过时限应退出授时",
+      "observable_failure": "断证时只扩大旧误差界并执行保持时限"
+    },
+    {
+      "workflow_id": "compare",
+      "description": "相同候选可以因旧状态和策略不同产生不同实际授时结果",
+      "observable_failure": "要求使用同一录制，拒绝越界窗口"
+    },
+    {
+      "workflow_id": "explain",
+      "description": "本刻度拒绝的证据可能是旧锚点的唯一依据",
+      "observable_failure": "未知刻度不得映射到邻近刻度"
+    },
+    {
+      "workflow_id": "outage",
+      "description": "最后候选回来不意味着重新锁定，观测截止导致恢复右删失",
+      "observable_failure": "窗口终止处的未恢复失锁保持为右删失"
+    },
+    {
+      "workflow_id": "seal",
+      "description": "摘要覆盖输入输出，录制标识无法代替回放标识",
+      "observable_failure": "没有对应回放不能封存"
+    },
+    {
+      "workflow_id": "restore",
+      "description": "摘要可重算但派生结果可能伪造，完整复算前不得落盘",
+      "observable_failure": "被改写的结果或输入不能写入实例"
+    },
+    {
+      "workflow_id": "handoff",
+      "description": "缺少可用证据与零偏移都是边界输出，必须区分",
+      "observable_failure": "保留空测量与零偏移的差异"
+    }
+  ],
+  "prompt_anchors": [
+    {
+      "id": "dev-recording",
+      "task_type": "功能开发",
+      "capability_family": "录制",
+      "subject": "recording",
+      "state": "规范化",
+      "invariant": "乱序输入得到同一摘要",
+      "observable": "录制内容地址",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "chronocable/recording.py",
+        "chronocable/captures.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/recording.py",
+          "chronocable/captures.py"
+        ]
+      },
+      "extension_seam_id": "recording"
+    },
+    {
+      "id": "dev-peer",
+      "task_type": "功能开发",
+      "capability_family": "来源",
+      "subject": "peer",
+      "state": "已注册",
+      "invariant": "采样引用存在且持有相关域和链路标签",
+      "observable": "录制来源名册",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "chronocable/peers.py",
+        "chronocable/exchanges.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/peers.py",
+          "chronocable/exchanges.py"
+        ]
+      },
+      "extension_seam_id": "peer"
+    },
+    {
+      "id": "dev-exchange",
+      "task_type": "功能开发",
+      "capability_family": "交换",
+      "subject": "exchange",
+      "state": "已测量",
+      "invariant": "客户端与服务端各自单调，域间时间可错开",
+      "observable": "偏移、延时和原始四时间戳",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/exchanges.py",
+        "chronocable/measurement.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/exchanges.py",
+          "chronocable/measurement.py"
+        ]
+      },
+      "extension_seam_id": "exchange"
+    },
+    {
+      "id": "dev-measurement",
+      "task_type": "功能开发",
+      "capability_family": "测量",
+      "subject": "measurement",
+      "state": "被拒绝",
+      "invariant": "无响应、未同步和负往返各留明确状态",
+      "observable": "拒绝原因及空偏移",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "chronocable/measurement.py",
+        "chronocable/indexing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/measurement.py",
+          "chronocable/indexing.py"
+        ]
+      },
+      "extension_seam_id": "measurement"
+    },
+    {
+      "id": "dev-window",
+      "task_type": "功能开发",
+      "capability_family": "窗口",
+      "subject": "window",
+      "state": "已收集",
+      "invariant": "同刻稳定排序，未来样本不参与",
+      "observable": "当刻纳入窗口的交换列表",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/indexing.py",
+        "chronocable/filtering.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/indexing.py",
+          "chronocable/filtering.py"
+        ]
+      },
+      "extension_seam_id": "window"
+    },
+    {
+      "id": "dev-eligibility",
+      "task_type": "功能开发",
+      "capability_family": "资格",
+      "subject": "eligibility",
+      "state": "过期",
+      "invariant": "年龄等于上限即退出",
+      "observable": "来源表老化状态",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/policy.py"
+        ]
+      },
+      "extension_seam_id": "eligibility"
+    },
+    {
+      "id": "dev-representative",
+      "task_type": "功能开发",
+      "capability_family": "代表交换",
+      "subject": "representative",
+      "state": "选中",
+      "invariant": "同延时取更新的交换，失败也占窗口",
+      "observable": "选样和扩大的来源区间",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "extension_seam_id": "representative"
+    },
+    {
+      "id": "dev-witness",
+      "task_type": "功能开发",
+      "capability_family": "见证",
+      "subject": "witness",
+      "state": "可作为独立域见证",
+      "invariant": "同一相关域每点最多一票",
+      "observable": "来源与独立域见证",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/witnesses.py",
+        "chronocable/quorum.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/witnesses.py",
+          "chronocable/quorum.py"
+        ]
+      },
+      "extension_seam_id": "witness"
+    },
+    {
+      "id": "dev-consensus",
+      "task_type": "功能开发",
+      "capability_family": "候选共识",
+      "subject": "consensus",
+      "state": "分歧",
+      "invariant": "多个分离峰值弃权，合法单点不丢",
+      "observable": "峰值组件与候选状态",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/quorum.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/quorum.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "extension_seam_id": "consensus"
+    },
+    {
+      "id": "dev-trajectory",
+      "task_type": "功能开发",
+      "capability_family": "轨迹",
+      "subject": "trajectory",
+      "state": "获取中",
+      "invariant": "显式观测刻度驱动连续获取门槛",
+      "observable": "回放状态序列",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/timeline.py",
+          "chronocable/replay.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "extension_seam_id": "trajectory"
+    },
+    {
+      "id": "dev-anchor",
+      "task_type": "功能开发",
+      "capability_family": "锁定锚点",
+      "subject": "anchor",
+      "state": "保持",
+      "invariant": "当轮候选为空时锚点证据保持原归属",
+      "observable": "旧交换来源及锚点刻度",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/evidence.py"
+        ]
+      },
+      "extension_seam_id": "anchor"
+    },
+    {
+      "id": "dev-bound",
+      "task_type": "功能开发",
+      "capability_family": "授时界",
+      "subject": "bound",
+      "state": "老化",
+      "invariant": "保持误差按距旧锚点的刻度扩大",
+      "observable": "与候选区分的实际授时区间",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "extension_seam_id": "bound"
+    },
+    {
+      "id": "dev-diff",
+      "task_type": "功能开发",
+      "capability_family": "策略差异",
+      "subject": "diff",
+      "state": "已对齐",
+      "invariant": "相同刻度分别比较候选、状态及实际授时界",
+      "observable": "按刻度差异标志",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "chronocable/compare.py",
+        "chronocable/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/compare.py",
+          "chronocable/service.py"
+        ]
+      },
+      "extension_seam_id": "diff"
+    },
+    {
+      "id": "dev-outage",
+      "task_type": "功能开发",
+      "capability_family": "失锁段",
+      "subject": "outage",
+      "state": "右删失",
+      "invariant": "观测截止不凭空给出恢复时刻",
+      "observable": "恢复刻度或空值",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/gaps.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/gaps.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "extension_seam_id": "outage"
+    },
+    {
+      "id": "dev-frozen",
+      "task_type": "功能开发",
+      "capability_family": "复核件",
+      "subject": "frozen",
+      "state": "已封存",
+      "invariant": "规范化输入和结果都参与摘要",
+      "observable": "跨实例传递的完整 JSON",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/runs.py",
+          "chronocable/canonical.py"
+        ]
+      },
+      "extension_seam_id": "frozen"
+    },
+    {
+      "id": "dev-receipt",
+      "task_type": "功能开发",
+      "capability_family": "验算回执",
+      "subject": "receipt",
+      "state": "已复算",
+      "invariant": "完整计算一致才共同保存录制与回放",
+      "observable": "可读取同一回放指纹",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/service.py",
+        "chronocable/store.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/service.py",
+          "chronocable/store.py"
+        ]
+      },
+      "extension_seam_id": "receipt"
+    },
+    {
+      "id": "dev-row",
+      "task_type": "功能开发",
+      "capability_family": "刻度明细",
+      "subject": "row",
+      "state": "已导出",
+      "invariant": "未授时为空值，零偏移是数值",
+      "observable": "CSV 包含锚点来源与摘要",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/reports.py",
+        "chronocable/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/reports.py",
+          "chronocable/runs.py"
+        ]
+      },
+      "extension_seam_id": "row"
+    },
+    {
+      "id": "iterate-recording",
+      "task_type": "功能优化",
+      "capability_family": "录制",
+      "subject": "recording",
+      "state": "规范化",
+      "invariant": "乱序输入得到同一摘要",
+      "observable": "录制内容地址",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "chronocable/recording.py",
+        "chronocable/captures.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/recording.py",
+          "chronocable/captures.py"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "iterate-peer",
+      "task_type": "功能优化",
+      "capability_family": "来源",
+      "subject": "peer",
+      "state": "已注册",
+      "invariant": "采样引用存在且持有相关域和链路标签",
+      "observable": "录制来源名册",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "chronocable/peers.py",
+        "chronocable/exchanges.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/peers.py",
+          "chronocable/exchanges.py"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "iterate-exchange",
+      "task_type": "功能优化",
+      "capability_family": "交换",
+      "subject": "exchange",
+      "state": "已测量",
+      "invariant": "客户端与服务端各自单调，域间时间可错开",
+      "observable": "偏移、延时和原始四时间戳",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/exchanges.py",
+        "chronocable/measurement.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/exchanges.py",
+          "chronocable/measurement.py"
+        ]
+      },
+      "workflow_ids": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "iterate-measurement",
+      "task_type": "功能优化",
+      "capability_family": "测量",
+      "subject": "measurement",
+      "state": "被拒绝",
+      "invariant": "无响应、未同步和负往返各留明确状态",
+      "observable": "拒绝原因及空偏移",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "chronocable/measurement.py",
+        "chronocable/indexing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/measurement.py",
+          "chronocable/indexing.py"
+        ]
+      },
+      "workflow_ids": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "iterate-window",
+      "task_type": "功能优化",
+      "capability_family": "窗口",
+      "subject": "window",
+      "state": "已收集",
+      "invariant": "同刻稳定排序，未来样本不参与",
+      "observable": "当刻纳入窗口的交换列表",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/indexing.py",
+        "chronocable/filtering.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/indexing.py",
+          "chronocable/filtering.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "iterate-eligibility",
+      "task_type": "功能优化",
+      "capability_family": "资格",
+      "subject": "eligibility",
+      "state": "过期",
+      "invariant": "年龄等于上限即退出",
+      "observable": "来源表老化状态",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/policy.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "iterate-representative",
+      "task_type": "功能优化",
+      "capability_family": "代表交换",
+      "subject": "representative",
+      "state": "选中",
+      "invariant": "同延时取更新的交换，失败也占窗口",
+      "observable": "选样和扩大的来源区间",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "iterate-witness",
+      "task_type": "功能优化",
+      "capability_family": "见证",
+      "subject": "witness",
+      "state": "可作为独立域见证",
+      "invariant": "同一相关域每点最多一票",
+      "observable": "来源与独立域见证",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/witnesses.py",
+        "chronocable/quorum.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/witnesses.py",
+          "chronocable/quorum.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "iterate-consensus",
+      "task_type": "功能优化",
+      "capability_family": "候选共识",
+      "subject": "consensus",
+      "state": "分歧",
+      "invariant": "多个分离峰值弃权，合法单点不丢",
+      "observable": "峰值组件与候选状态",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/quorum.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/quorum.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "iterate-trajectory",
+      "task_type": "功能优化",
+      "capability_family": "轨迹",
+      "subject": "trajectory",
+      "state": "获取中",
+      "invariant": "显式观测刻度驱动连续获取门槛",
+      "observable": "回放状态序列",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/timeline.py",
+          "chronocable/replay.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "iterate-anchor",
+      "task_type": "功能优化",
+      "capability_family": "锁定锚点",
+      "subject": "anchor",
+      "state": "保持",
+      "invariant": "当轮候选为空时锚点证据保持原归属",
+      "observable": "旧交换来源及锚点刻度",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/evidence.py"
+        ]
+      },
+      "workflow_ids": [
+        "explain"
+      ]
+    },
+    {
+      "id": "iterate-bound",
+      "task_type": "功能优化",
+      "capability_family": "授时界",
+      "subject": "bound",
+      "state": "老化",
+      "invariant": "保持误差按距旧锚点的刻度扩大",
+      "observable": "与候选区分的实际授时区间",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "iterate-diff",
+      "task_type": "功能优化",
+      "capability_family": "策略差异",
+      "subject": "diff",
+      "state": "已对齐",
+      "invariant": "相同刻度分别比较候选、状态及实际授时界",
+      "observable": "按刻度差异标志",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "chronocable/compare.py",
+        "chronocable/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/compare.py",
+          "chronocable/service.py"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "iterate-outage",
+      "task_type": "功能优化",
+      "capability_family": "失锁段",
+      "subject": "outage",
+      "state": "右删失",
+      "invariant": "观测截止不凭空给出恢复时刻",
+      "observable": "恢复刻度或空值",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/gaps.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/gaps.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "outage"
+      ]
+    },
+    {
+      "id": "iterate-frozen",
+      "task_type": "功能优化",
+      "capability_family": "复核件",
+      "subject": "frozen",
+      "state": "已封存",
+      "invariant": "规范化输入和结果都参与摘要",
+      "observable": "跨实例传递的完整 JSON",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/runs.py",
+          "chronocable/canonical.py"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "iterate-receipt",
+      "task_type": "功能优化",
+      "capability_family": "验算回执",
+      "subject": "receipt",
+      "state": "已复算",
+      "invariant": "完整计算一致才共同保存录制与回放",
+      "observable": "可读取同一回放指纹",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/service.py",
+        "chronocable/store.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/service.py",
+          "chronocable/store.py"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "iterate-row",
+      "task_type": "功能优化",
+      "capability_family": "刻度明细",
+      "subject": "row",
+      "state": "已导出",
+      "invariant": "未授时为空值，零偏移是数值",
+      "observable": "CSV 包含锚点来源与摘要",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/reports.py",
+        "chronocable/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/reports.py",
+          "chronocable/runs.py"
+        ]
+      },
+      "workflow_ids": [
+        "handoff"
+      ]
+    },
+    {
+      "id": "qa-recording",
+      "task_type": "质量保障",
+      "capability_family": "录制",
+      "subject": "recording",
+      "state": "规范化",
+      "invariant": "乱序输入得到同一摘要",
+      "observable": "录制内容地址",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "chronocable/recording.py",
+        "chronocable/captures.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/recording.py",
+          "chronocable/captures.py"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "qa-peer",
+      "task_type": "质量保障",
+      "capability_family": "来源",
+      "subject": "peer",
+      "state": "已注册",
+      "invariant": "采样引用存在且持有相关域和链路标签",
+      "observable": "录制来源名册",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "chronocable/peers.py",
+        "chronocable/exchanges.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/peers.py",
+          "chronocable/exchanges.py"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "qa-exchange",
+      "task_type": "质量保障",
+      "capability_family": "交换",
+      "subject": "exchange",
+      "state": "已测量",
+      "invariant": "客户端与服务端各自单调，域间时间可错开",
+      "observable": "偏移、延时和原始四时间戳",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/exchanges.py",
+        "chronocable/measurement.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/exchanges.py",
+          "chronocable/measurement.py"
+        ]
+      },
+      "workflow_ids": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "qa-measurement",
+      "task_type": "质量保障",
+      "capability_family": "测量",
+      "subject": "measurement",
+      "state": "被拒绝",
+      "invariant": "无响应、未同步和负往返各留明确状态",
+      "observable": "拒绝原因及空偏移",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "chronocable/measurement.py",
+        "chronocable/indexing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/measurement.py",
+          "chronocable/indexing.py"
+        ]
+      },
+      "workflow_ids": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "qa-window",
+      "task_type": "质量保障",
+      "capability_family": "窗口",
+      "subject": "window",
+      "state": "已收集",
+      "invariant": "同刻稳定排序，未来样本不参与",
+      "observable": "当刻纳入窗口的交换列表",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/indexing.py",
+        "chronocable/filtering.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/indexing.py",
+          "chronocable/filtering.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "qa-eligibility",
+      "task_type": "质量保障",
+      "capability_family": "资格",
+      "subject": "eligibility",
+      "state": "过期",
+      "invariant": "年龄等于上限即退出",
+      "observable": "来源表老化状态",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/policy.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "qa-representative",
+      "task_type": "质量保障",
+      "capability_family": "代表交换",
+      "subject": "representative",
+      "state": "选中",
+      "invariant": "同延时取更新的交换，失败也占窗口",
+      "observable": "选样和扩大的来源区间",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "qa-witness",
+      "task_type": "质量保障",
+      "capability_family": "见证",
+      "subject": "witness",
+      "state": "可作为独立域见证",
+      "invariant": "同一相关域每点最多一票",
+      "observable": "来源与独立域见证",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/witnesses.py",
+        "chronocable/quorum.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/witnesses.py",
+          "chronocable/quorum.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "qa-consensus",
+      "task_type": "质量保障",
+      "capability_family": "候选共识",
+      "subject": "consensus",
+      "state": "分歧",
+      "invariant": "多个分离峰值弃权，合法单点不丢",
+      "observable": "峰值组件与候选状态",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/quorum.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/quorum.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "qa-trajectory",
+      "task_type": "质量保障",
+      "capability_family": "轨迹",
+      "subject": "trajectory",
+      "state": "获取中",
+      "invariant": "显式观测刻度驱动连续获取门槛",
+      "observable": "回放状态序列",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/timeline.py",
+          "chronocable/replay.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "qa-anchor",
+      "task_type": "质量保障",
+      "capability_family": "锁定锚点",
+      "subject": "anchor",
+      "state": "保持",
+      "invariant": "当轮候选为空时锚点证据保持原归属",
+      "observable": "旧交换来源及锚点刻度",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/evidence.py"
+        ]
+      },
+      "workflow_ids": [
+        "explain"
+      ]
+    },
+    {
+      "id": "qa-bound",
+      "task_type": "质量保障",
+      "capability_family": "授时界",
+      "subject": "bound",
+      "state": "老化",
+      "invariant": "保持误差按距旧锚点的刻度扩大",
+      "observable": "与候选区分的实际授时区间",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "qa-diff",
+      "task_type": "质量保障",
+      "capability_family": "策略差异",
+      "subject": "diff",
+      "state": "已对齐",
+      "invariant": "相同刻度分别比较候选、状态及实际授时界",
+      "observable": "按刻度差异标志",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "chronocable/compare.py",
+        "chronocable/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/compare.py",
+          "chronocable/service.py"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "qa-outage",
+      "task_type": "质量保障",
+      "capability_family": "失锁段",
+      "subject": "outage",
+      "state": "右删失",
+      "invariant": "观测截止不凭空给出恢复时刻",
+      "observable": "恢复刻度或空值",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/gaps.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/gaps.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "outage"
+      ]
+    },
+    {
+      "id": "qa-frozen",
+      "task_type": "质量保障",
+      "capability_family": "复核件",
+      "subject": "frozen",
+      "state": "已封存",
+      "invariant": "规范化输入和结果都参与摘要",
+      "observable": "跨实例传递的完整 JSON",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/runs.py",
+          "chronocable/canonical.py"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "qa-receipt",
+      "task_type": "质量保障",
+      "capability_family": "验算回执",
+      "subject": "receipt",
+      "state": "已复算",
+      "invariant": "完整计算一致才共同保存录制与回放",
+      "observable": "可读取同一回放指纹",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/service.py",
+        "chronocable/store.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/service.py",
+          "chronocable/store.py"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "qa-row",
+      "task_type": "质量保障",
+      "capability_family": "刻度明细",
+      "subject": "row",
+      "state": "已导出",
+      "invariant": "未授时为空值，零偏移是数值",
+      "observable": "CSV 包含锚点来源与摘要",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/reports.py",
+        "chronocable/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/reports.py",
+          "chronocable/runs.py"
+        ]
+      },
+      "workflow_ids": [
+        "handoff"
+      ]
+    },
+    {
+      "id": "design-recording",
+      "task_type": "技术讨论",
+      "capability_family": "录制",
+      "subject": "recording",
+      "state": "规范化",
+      "invariant": "乱序输入得到同一摘要",
+      "observable": "录制内容地址",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "chronocable/recording.py",
+        "chronocable/captures.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/recording.py",
+          "chronocable/captures.py"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "design-peer",
+      "task_type": "技术讨论",
+      "capability_family": "来源",
+      "subject": "peer",
+      "state": "已注册",
+      "invariant": "采样引用存在且持有相关域和链路标签",
+      "observable": "录制来源名册",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "chronocable/peers.py",
+        "chronocable/exchanges.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/peers.py",
+          "chronocable/exchanges.py"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "design-exchange",
+      "task_type": "技术讨论",
+      "capability_family": "交换",
+      "subject": "exchange",
+      "state": "已测量",
+      "invariant": "客户端与服务端各自单调，域间时间可错开",
+      "observable": "偏移、延时和原始四时间戳",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/exchanges.py",
+        "chronocable/measurement.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/exchanges.py",
+          "chronocable/measurement.py"
+        ]
+      },
+      "workflow_ids": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "design-measurement",
+      "task_type": "技术讨论",
+      "capability_family": "测量",
+      "subject": "measurement",
+      "state": "被拒绝",
+      "invariant": "无响应、未同步和负往返各留明确状态",
+      "observable": "拒绝原因及空偏移",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "chronocable/measurement.py",
+        "chronocable/indexing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/measurement.py",
+          "chronocable/indexing.py"
+        ]
+      },
+      "workflow_ids": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "design-window",
+      "task_type": "技术讨论",
+      "capability_family": "窗口",
+      "subject": "window",
+      "state": "已收集",
+      "invariant": "同刻稳定排序，未来样本不参与",
+      "observable": "当刻纳入窗口的交换列表",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/indexing.py",
+        "chronocable/filtering.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/indexing.py",
+          "chronocable/filtering.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "design-eligibility",
+      "task_type": "技术讨论",
+      "capability_family": "资格",
+      "subject": "eligibility",
+      "state": "过期",
+      "invariant": "年龄等于上限即退出",
+      "observable": "来源表老化状态",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/policy.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "design-representative",
+      "task_type": "技术讨论",
+      "capability_family": "代表交换",
+      "subject": "representative",
+      "state": "选中",
+      "invariant": "同延时取更新的交换，失败也占窗口",
+      "observable": "选样和扩大的来源区间",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "design-witness",
+      "task_type": "技术讨论",
+      "capability_family": "见证",
+      "subject": "witness",
+      "state": "可作为独立域见证",
+      "invariant": "同一相关域每点最多一票",
+      "observable": "来源与独立域见证",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/witnesses.py",
+        "chronocable/quorum.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/witnesses.py",
+          "chronocable/quorum.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "design-consensus",
+      "task_type": "技术讨论",
+      "capability_family": "候选共识",
+      "subject": "consensus",
+      "state": "分歧",
+      "invariant": "多个分离峰值弃权，合法单点不丢",
+      "observable": "峰值组件与候选状态",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/quorum.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/quorum.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "design-trajectory",
+      "task_type": "技术讨论",
+      "capability_family": "轨迹",
+      "subject": "trajectory",
+      "state": "获取中",
+      "invariant": "显式观测刻度驱动连续获取门槛",
+      "observable": "回放状态序列",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/timeline.py",
+          "chronocable/replay.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "design-anchor",
+      "task_type": "技术讨论",
+      "capability_family": "锁定锚点",
+      "subject": "anchor",
+      "state": "保持",
+      "invariant": "当轮候选为空时锚点证据保持原归属",
+      "observable": "旧交换来源及锚点刻度",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/evidence.py"
+        ]
+      },
+      "workflow_ids": [
+        "explain"
+      ]
+    },
+    {
+      "id": "design-bound",
+      "task_type": "技术讨论",
+      "capability_family": "授时界",
+      "subject": "bound",
+      "state": "老化",
+      "invariant": "保持误差按距旧锚点的刻度扩大",
+      "observable": "与候选区分的实际授时区间",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "design-diff",
+      "task_type": "技术讨论",
+      "capability_family": "策略差异",
+      "subject": "diff",
+      "state": "已对齐",
+      "invariant": "相同刻度分别比较候选、状态及实际授时界",
+      "observable": "按刻度差异标志",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "chronocable/compare.py",
+        "chronocable/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/compare.py",
+          "chronocable/service.py"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "design-outage",
+      "task_type": "技术讨论",
+      "capability_family": "失锁段",
+      "subject": "outage",
+      "state": "右删失",
+      "invariant": "观测截止不凭空给出恢复时刻",
+      "observable": "恢复刻度或空值",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/gaps.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/gaps.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "outage"
+      ]
+    },
+    {
+      "id": "design-frozen",
+      "task_type": "技术讨论",
+      "capability_family": "复核件",
+      "subject": "frozen",
+      "state": "已封存",
+      "invariant": "规范化输入和结果都参与摘要",
+      "observable": "跨实例传递的完整 JSON",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/runs.py",
+          "chronocable/canonical.py"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "design-receipt",
+      "task_type": "技术讨论",
+      "capability_family": "验算回执",
+      "subject": "receipt",
+      "state": "已复算",
+      "invariant": "完整计算一致才共同保存录制与回放",
+      "observable": "可读取同一回放指纹",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/service.py",
+        "chronocable/store.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/service.py",
+          "chronocable/store.py"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "design-row",
+      "task_type": "技术讨论",
+      "capability_family": "刻度明细",
+      "subject": "row",
+      "state": "已导出",
+      "invariant": "未授时为空值，零偏移是数值",
+      "observable": "CSV 包含锚点来源与摘要",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/reports.py",
+        "chronocable/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/reports.py",
+          "chronocable/runs.py"
+        ]
+      },
+      "workflow_ids": [
+        "handoff"
+      ]
+    },
+    {
+      "id": "refactor-recording",
+      "task_type": "代码重构",
+      "capability_family": "录制",
+      "subject": "recording",
+      "state": "规范化",
+      "invariant": "乱序输入得到同一摘要",
+      "observable": "录制内容地址",
+      "primary_mechanism": "versioning_audit",
+      "source_anchors": [
+        "chronocable/recording.py",
+        "chronocable/captures.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/recording.py",
+          "chronocable/captures.py"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "refactor-peer",
+      "task_type": "代码重构",
+      "capability_family": "来源",
+      "subject": "peer",
+      "state": "已注册",
+      "invariant": "采样引用存在且持有相关域和链路标签",
+      "observable": "录制来源名册",
+      "primary_mechanism": "resource_lifecycle",
+      "source_anchors": [
+        "chronocable/peers.py",
+        "chronocable/exchanges.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/peers.py",
+          "chronocable/exchanges.py"
+        ]
+      },
+      "workflow_ids": [
+        "ingest"
+      ]
+    },
+    {
+      "id": "refactor-exchange",
+      "task_type": "代码重构",
+      "capability_family": "交换",
+      "subject": "exchange",
+      "state": "已测量",
+      "invariant": "客户端与服务端各自单调，域间时间可错开",
+      "observable": "偏移、延时和原始四时间戳",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/exchanges.py",
+        "chronocable/measurement.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/exchanges.py",
+          "chronocable/measurement.py"
+        ]
+      },
+      "workflow_ids": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "refactor-measurement",
+      "task_type": "代码重构",
+      "capability_family": "测量",
+      "subject": "measurement",
+      "state": "被拒绝",
+      "invariant": "无响应、未同步和负往返各留明确状态",
+      "observable": "拒绝原因及空偏移",
+      "primary_mechanism": "error_propagation",
+      "source_anchors": [
+        "chronocable/measurement.py",
+        "chronocable/indexing.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/measurement.py",
+          "chronocable/indexing.py"
+        ]
+      },
+      "workflow_ids": [
+        "estimate"
+      ]
+    },
+    {
+      "id": "refactor-window",
+      "task_type": "代码重构",
+      "capability_family": "窗口",
+      "subject": "window",
+      "state": "已收集",
+      "invariant": "同刻稳定排序，未来样本不参与",
+      "observable": "当刻纳入窗口的交换列表",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/indexing.py",
+        "chronocable/filtering.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/indexing.py",
+          "chronocable/filtering.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "refactor-eligibility",
+      "task_type": "代码重构",
+      "capability_family": "资格",
+      "subject": "eligibility",
+      "state": "过期",
+      "invariant": "年龄等于上限即退出",
+      "observable": "来源表老化状态",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/policy.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "refactor-representative",
+      "task_type": "代码重构",
+      "capability_family": "代表交换",
+      "subject": "representative",
+      "state": "选中",
+      "invariant": "同延时取更新的交换，失败也占窗口",
+      "observable": "选样和扩大的来源区间",
+      "primary_mechanism": "ranking_reorder",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "refactor-witness",
+      "task_type": "代码重构",
+      "capability_family": "见证",
+      "subject": "witness",
+      "state": "可作为独立域见证",
+      "invariant": "同一相关域每点最多一票",
+      "observable": "来源与独立域见证",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/witnesses.py",
+        "chronocable/quorum.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/witnesses.py",
+          "chronocable/quorum.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "refactor-consensus",
+      "task_type": "代码重构",
+      "capability_family": "候选共识",
+      "subject": "consensus",
+      "state": "分歧",
+      "invariant": "多个分离峰值弃权，合法单点不丢",
+      "observable": "峰值组件与候选状态",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/quorum.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/quorum.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "refactor-trajectory",
+      "task_type": "代码重构",
+      "capability_family": "轨迹",
+      "subject": "trajectory",
+      "state": "获取中",
+      "invariant": "显式观测刻度驱动连续获取门槛",
+      "observable": "回放状态序列",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/timeline.py",
+          "chronocable/replay.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "refactor-anchor",
+      "task_type": "代码重构",
+      "capability_family": "锁定锚点",
+      "subject": "anchor",
+      "state": "保持",
+      "invariant": "当轮候选为空时锚点证据保持原归属",
+      "observable": "旧交换来源及锚点刻度",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/evidence.py"
+        ]
+      },
+      "workflow_ids": [
+        "explain"
+      ]
+    },
+    {
+      "id": "refactor-bound",
+      "task_type": "代码重构",
+      "capability_family": "授时界",
+      "subject": "bound",
+      "state": "老化",
+      "invariant": "保持误差按距旧锚点的刻度扩大",
+      "observable": "与候选区分的实际授时区间",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/intervals.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/intervals.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "refactor-diff",
+      "task_type": "代码重构",
+      "capability_family": "策略差异",
+      "subject": "diff",
+      "state": "已对齐",
+      "invariant": "相同刻度分别比较候选、状态及实际授时界",
+      "observable": "按刻度差异标志",
+      "primary_mechanism": "snapshot_consistency",
+      "source_anchors": [
+        "chronocable/compare.py",
+        "chronocable/service.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/compare.py",
+          "chronocable/service.py"
+        ]
+      },
+      "workflow_ids": [
+        "compare"
+      ]
+    },
+    {
+      "id": "refactor-outage",
+      "task_type": "代码重构",
+      "capability_family": "失锁段",
+      "subject": "outage",
+      "state": "右删失",
+      "invariant": "观测截止不凭空给出恢复时刻",
+      "observable": "恢复刻度或空值",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/gaps.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/gaps.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "outage"
+      ]
+    },
+    {
+      "id": "refactor-frozen",
+      "task_type": "代码重构",
+      "capability_family": "复核件",
+      "subject": "frozen",
+      "state": "已封存",
+      "invariant": "规范化输入和结果都参与摘要",
+      "observable": "跨实例传递的完整 JSON",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/runs.py",
+          "chronocable/canonical.py"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "refactor-receipt",
+      "task_type": "代码重构",
+      "capability_family": "验算回执",
+      "subject": "receipt",
+      "state": "已复算",
+      "invariant": "完整计算一致才共同保存录制与回放",
+      "observable": "可读取同一回放指纹",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/service.py",
+        "chronocable/store.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/service.py",
+          "chronocable/store.py"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "refactor-row",
+      "task_type": "代码重构",
+      "capability_family": "刻度明细",
+      "subject": "row",
+      "state": "已导出",
+      "invariant": "未授时为空值，零偏移是数值",
+      "observable": "CSV 包含锚点来源与摘要",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/reports.py",
+        "chronocable/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/reports.py",
+          "chronocable/runs.py"
+        ]
+      },
+      "workflow_ids": [
+        "handoff"
+      ]
+    },
+    {
+      "id": "maint-frozen",
+      "task_type": "项目维护",
+      "capability_family": "复核件",
+      "subject": "frozen",
+      "state": "已封存",
+      "invariant": "规范化输入和结果都参与摘要",
+      "observable": "跨实例传递的完整 JSON",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/runs.py",
+          "chronocable/canonical.py"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "maint-receipt",
+      "task_type": "项目维护",
+      "capability_family": "验算回执",
+      "subject": "receipt",
+      "state": "已复算",
+      "invariant": "完整计算一致才共同保存录制与回放",
+      "observable": "可读取同一回放指纹",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/service.py",
+        "chronocable/store.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/service.py",
+          "chronocable/store.py"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    },
+    {
+      "id": "maint-row",
+      "task_type": "项目维护",
+      "capability_family": "刻度明细",
+      "subject": "row",
+      "state": "已导出",
+      "invariant": "未授时为空值，零偏移是数值",
+      "observable": "CSV 包含锚点来源与摘要",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/reports.py",
+        "chronocable/runs.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/reports.py",
+          "chronocable/runs.py"
+        ]
+      },
+      "workflow_ids": [
+        "handoff"
+      ]
+    },
+    {
+      "id": "diagnose-eligibility",
+      "task_type": "问题排查与诊断",
+      "capability_family": "资格",
+      "subject": "eligibility",
+      "state": "过期",
+      "invariant": "年龄等于上限即退出",
+      "observable": "来源表老化状态",
+      "primary_mechanism": "time_semantics",
+      "source_anchors": [
+        "chronocable/filtering.py",
+        "chronocable/policy.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/filtering.py",
+          "chronocable/policy.py"
+        ]
+      },
+      "workflow_ids": [
+        "source"
+      ]
+    },
+    {
+      "id": "diagnose-witness",
+      "task_type": "问题排查与诊断",
+      "capability_family": "见证",
+      "subject": "witness",
+      "state": "可作为独立域见证",
+      "invariant": "同一相关域每点最多一票",
+      "observable": "来源与独立域见证",
+      "primary_mechanism": "policy_rules",
+      "source_anchors": [
+        "chronocable/witnesses.py",
+        "chronocable/quorum.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/witnesses.py",
+          "chronocable/quorum.py"
+        ]
+      },
+      "workflow_ids": [
+        "agree"
+      ]
+    },
+    {
+      "id": "diagnose-anchor",
+      "task_type": "问题排查与诊断",
+      "capability_family": "锁定锚点",
+      "subject": "anchor",
+      "state": "保持",
+      "invariant": "当轮候选为空时锚点证据保持原归属",
+      "observable": "旧交换来源及锚点刻度",
+      "primary_mechanism": "lineage",
+      "source_anchors": [
+        "chronocable/discipline.py",
+        "chronocable/evidence.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/discipline.py",
+          "chronocable/evidence.py"
+        ]
+      },
+      "workflow_ids": [
+        "explain"
+      ]
+    },
+    {
+      "id": "operate-trajectory",
+      "task_type": "部署运维",
+      "capability_family": "轨迹",
+      "subject": "trajectory",
+      "state": "获取中",
+      "invariant": "显式观测刻度驱动连续获取门槛",
+      "observable": "回放状态序列",
+      "primary_mechanism": "state_machine",
+      "source_anchors": [
+        "chronocable/timeline.py",
+        "chronocable/replay.py",
+        "chronocable/discipline.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/timeline.py",
+          "chronocable/replay.py",
+          "chronocable/discipline.py"
+        ]
+      },
+      "workflow_ids": [
+        "replay"
+      ]
+    },
+    {
+      "id": "operate-frozen",
+      "task_type": "部署运维",
+      "capability_family": "复核件",
+      "subject": "frozen",
+      "state": "已封存",
+      "invariant": "规范化输入和结果都参与摘要",
+      "observable": "跨实例传递的完整 JSON",
+      "primary_mechanism": "export_freeze",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/runs.py",
+        "chronocable/canonical.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/runs.py",
+          "chronocable/canonical.py"
+        ]
+      },
+      "workflow_ids": [
+        "seal"
+      ]
+    },
+    {
+      "id": "operate-receipt",
+      "task_type": "部署运维",
+      "capability_family": "验算回执",
+      "subject": "receipt",
+      "state": "已复算",
+      "invariant": "完整计算一致才共同保存录制与回放",
+      "observable": "可读取同一回放指纹",
+      "primary_mechanism": "batch_transaction",
+      "source_anchors": [
+        "chronocable/bundle.py",
+        "chronocable/service.py",
+        "chronocable/store.py"
+      ],
+      "existing_touch_points": {
+        "files": [
+          "chronocable/bundle.py",
+          "chronocable/service.py",
+          "chronocable/store.py"
+        ]
+      },
+      "workflow_ids": [
+        "restore"
+      ]
+    }
+  ]
+}
