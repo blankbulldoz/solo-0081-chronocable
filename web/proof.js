@@ -17,11 +17,16 @@ export function renderProof(elements, data, inspect) {
   const {frame, sources} = data;
   elements.stamp.textContent = `刻度 ${frame.at}`;
   elements.exchange.hidden = true;
+  const continuation = frame.continuation;
+  const continuationNote = continuation
+    ? node('p', `分歧延续 · 扩张旧锚 ${range(continuation.held_anchor_x2)} 仅命中峰 ${range(continuation.peak_x2)}，授时取交集 ${range(continuation.actual_x2)}`, 'stamp')
+    : null;
   elements.result.replaceChildren(
     metric('当前状态', stateLabel[frame.state]),
     metric('实际授时界', range(frame.interval_x2)),
     metric('候选共识', `${reasonLabel[frame.candidate.status]} · ${frame.candidate.votes} 票`),
     metric('锚点年龄', frame.anchor === null ? '—' : `${frame.anchor_age} 刻度`),
+    ...(continuationNote ? [continuationNote] : []),
   );
   drawRanges(elements.plot, data);
   const rows = sources.map(view => {
@@ -39,6 +44,12 @@ export function renderProof(elements, data, inspect) {
     const items = node('div', '', 'muted');
     items.append('锁定锚点交换 · ');
     for (const {exchange} of data.anchor_exchanges) items.append(exchangeButton(exchange.id, inspect));
+    elements.sources.append(items);
+  }
+  if (data.continuation_exchanges && data.continuation_exchanges.length) {
+    const items = node('div', '', 'muted');
+    items.append('延续命中交换 · ');
+    for (const {exchange} of data.continuation_exchanges) items.append(exchangeButton(exchange.id, inspect));
     elements.sources.append(items);
   }
 }

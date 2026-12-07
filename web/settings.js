@@ -14,14 +14,25 @@ export function populate(container, values) {
     label.append(input);
     container.append(label);
   }
+  const toggle = node('label', '分歧延续');
+  toggle.classList.add('switch-field');
+  const checkbox = node('input');
+  Object.assign(checkbox, {type: 'checkbox', name: 'extend'});
+  checkbox.checked = Boolean(values.extend);
+  toggle.append(checkbox, node('span', '旧锚点未过期且扩张后只与一个达标峰相交时延续'));
+  container.append(toggle);
 }
 
 export function read(container) {
-  return Object.fromEntries([...container.querySelectorAll('input')].map(input => [input.name, input.valueAsNumber]));
+  const values = Object.fromEntries([...container.querySelectorAll('input[type="number"]')]
+    .map(input => [input.name, input.valueAsNumber]));
+  values.extend = container.querySelector('input[name="extend"]').checked;
+  return values;
 }
 
 export function setPolicy(container, values) {
-  for (const input of container.querySelectorAll('input')) input.value = values[input.name];
+  for (const input of container.querySelectorAll('input[type="number"]')) input.value = values[input.name];
+  container.querySelector('input[name="extend"]').checked = Boolean(values.extend);
 }
 
 export function ticks(input) {

@@ -37,7 +37,8 @@ python3 -m chronocable --port 8784 --db state/chronocable.sqlite3
 ```bash
 python3 -m compileall -q chronocable tools
 python3 -m tools.observe replay
+python3 -m tools.observe extend
 python3 -m tools.observe restore
 ```
 
-`tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。可选操作及验证入口在 `.project-runtime.json`。自动化测试套件延后。
+`tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。`extend` 工作流用合成录制覆盖默认关闭的分歧延续：单峰延续、闭区间端点相接、扩张后同时碰到两个峰而拒绝、旧锚点过期失步，以及随后按原获取门槛重新锁定；同时核对证据页、CSV 明细与复核件复算。可选操作及验证入口在 `.project-runtime.json`。自动化测试套件延后。

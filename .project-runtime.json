@@ -32,6 +32,10 @@
       "command": "python3 -m tools.observe replay"
     },
     {
+      "workflow_id": "extend",
+      "command": "python3 -m tools.observe extend"
+    },
+    {
       "workflow_id": "compare",
       "command": "python3 -m tools.observe compare"
     },

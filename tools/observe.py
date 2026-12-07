@@ -17,6 +17,54 @@ from chronocable.service import Service
 from chronocable.store import Store
 
 TICKS = [1, 4, 8, 13, 17, 23, 24, 25, 29, 34, 40, 45]
+EXTEND_TICKS = [1, 2, 6, 8, 10, 20, 24, 25]
+EXTEND_BASE = 10_000_000
+EXTEND_HALF = 400
+
+
+def extend_recording():
+    """构造覆盖单峰延续、端点相接、双峰命中与过期的合成录制。"""
+    peers = [
+        {'id': 'alpha', 'label': '甲北一', 'upstream': 'north', 'link': 'west'},
+        {'id': 'bravo', 'label': '乙北二', 'upstream': 'north', 'link': 'east'},
+        {'id': 'cedar', 'label': '丙南一', 'upstream': 'south', 'link': 'west'},
+        {'id': 'delta', 'label': '丁南二', 'upstream': 'south', 'link': 'east'},
+    ]
+    ids = [peer['id'] for peer in peers]
+
+    def reply(exid, source, at, center):
+        # 统一延时的 x2 闭区间 [center-400, center+400]，保证选择器取最新样本
+        lo, hi = center - EXTEND_HALF, center + EXTEND_HALF
+        carry = hi % 2
+        delay = (hi - lo) // 2
+        forward = (hi - carry) // 2
+        t1, t4 = EXTEND_BASE, EXTEND_BASE + delay
+        t2, t3 = t1 + forward, t1 + forward + carry
+        return {'id': exid, 'source': source, 'at': at, 'status': 'reply',
+                't1': t1, 't2': t2, 't3': t3, 't4': t4, 'upstream_error': 0}
+
+    consensus = [1400, 1420, 1380, 1410]
+    single = [1200, 2300, 1240, 2340]
+    touch = [400, 2222, 440, 2222]
+    both = [1200, 2100, 1240, 2140]
+
+    def centers(at):
+        if at in (1, 2, 24, 25):
+            return consensus
+        if at == 6:
+            return single
+        if at == 8:
+            return touch
+        if at == 10:
+            return both
+        return single
+
+    exchanges = []
+    for at in range(1, 26):
+        for peer, center in zip(ids, centers(at)):
+            exchanges.append(reply(f'{peer}-{at}', peer, at, center))
+    return {'format': 1, 'label': '分歧延续合成录制', 'horizon': 30,
+            'peers': peers, 'exchanges': exchanges}
 
 
 @contextmanager
@@ -89,6 +137,69 @@ def observe(workflow, root, base):
         assert edge['at'] == 13 and edge['left']['state'] == 'holding' and edge['right']['state'] == 'unsynchronized'
         assert not edge['candidate_changed'] and edge['output_changed']
         return '固定输入下候选一致，保持策略造成刻度 13 的授时差异'
+    if workflow == 'extend':
+        extended = {**policy, 'extend': True}
+        strict = {**policy, 'extend': False}
+        capture = request(base, 'captures', body=extend_recording())['id']
+        on_run = request(base, 'replay', body={'capture': capture, 'ticks': EXTEND_TICKS, 'policy': extended})
+        off_run = request(base, 'replay', body={'capture': capture, 'ticks': EXTEND_TICKS, 'policy': strict})
+        on = {frame['at']: frame for frame in on_run['frames']}
+        off = {frame['at']: frame for frame in off_run['frames']}
+
+        # 先按原获取规则建立锚点：两帧共识后锁定
+        assert [on[1]['state'], on[2]['state']] == ['acquiring', 'locked']
+        anchor = on[2]['anchor']
+        assert anchor['at'] == 2 and on[2]['interval_x2'] == [1000, 1810]
+
+        # 刻度 6：单峰延续，沿用旧锚点的过期刻度，实际区间是扩张锚点与命中峰的交集
+        frame = on[6]
+        cont = frame['continuation']
+        assert frame['state'] == 'holding' and frame['anchor']['at'] == 2 and frame['streak'] == 0
+        assert cont['held_anchor_x2'] == [992, 1818] and cont['peak_x2'] == [840, 1600]
+        assert frame['interval_x2'] == [992, 1600] == cont['actual_x2']
+        assert len(cont['contributors']) == 2 and frame['candidate']['status'] == 'ambiguous'
+        # 关闭开关时同帧退回普通保持，没有延续记录
+        assert off[6]['continuation'] is None and off[6]['interval_x2'] == [992, 1818]
+
+        # 刻度 8：仅端点相接也算命中，交集是单点
+        touch = on[8]
+        assert touch['state'] == 'holding' and touch['interval_x2'] == [1822, 1822]
+        assert touch['continuation']['actual_x2'] == [1822, 1822]
+        assert touch['continuation']['peak_x2'] == [1822, 2622]
+        assert off[8]['interval_x2'] == [988, 1822]
+
+        # 刻度 10：扩张后同时碰到两个峰，拒绝延续，退回普通保持
+        double = on[10]
+        assert double['state'] == 'holding' and double['continuation'] is None
+        assert double['interval_x2'] == [984, 1826]
+
+        # 刻度 20：旧锚点过期，继续走原规则失步，不能靠分歧续期
+        expired = on[20]
+        assert expired['state'] == 'unsynchronized' and expired['interval_x2'] is None
+        assert expired['continuation'] is None and expired['anchor']['at'] == 2
+
+        # 随后普通共识按原获取门槛重新建立锚点
+        assert [on[24]['state'], on[25]['state']] == ['acquiring', 'locked']
+        assert on[24]['streak'] == 1 and on[25]['anchor']['at'] == 25
+        assert on[25]['interval_x2'] == [1000, 1810]
+
+        # 证据页能复现原峰、筛选旧锚与延续交换；CSV 明细保留延续区间
+        proof = request(base, 'evidence', {'run': on_run['id'], 'at': 6})
+        assert proof['frame']['candidate']['peaks_x2'] == [[840, 1600], [1940, 2700]]
+        assert {item['exchange']['id'] for item in proof['continuation_exchanges']} == {'alpha-6', 'cedar-6'}
+        assert {item['exchange']['id'] for item in proof['anchor_exchanges']} == {
+            'alpha-2', 'bravo-2', 'cedar-2', 'delta-2'}
+        report = request(base, 'report', {'run': on_run['id']}, csv_body=True)
+        rows = list(csv.DictReader(io.StringIO(report)))
+        line = next(row for row in rows if row['tick'] == '6')
+        assert line['continuation_x2'] == '992|1600' and line['held_anchor_x2'] == '992|1818'
+        assert line['continuation_sources'] == 'alpha|cedar'
+
+        # 复核件可独立重放并得到相同结果
+        bundle = request(base, 'bundle', {'run': on_run['id']})
+        restored = request(base, 'verify', body=bundle)
+        assert restored['result_digest'] == on_run['result_digest']
+        return '分歧延续覆盖单峰、端点相接、双峰拒绝与过期，并按原规则重新获取'
     run = request(base, 'replay', body=args)
     run_args = {'run': run['id']}
     frames = {frame['at']: frame for frame in run['frames']}

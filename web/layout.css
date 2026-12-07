@@ -41,6 +41,9 @@ h3 { font-size: .9rem; margin: 0 0 .65rem; }
 label { display: grid; gap: .28rem; font-size: .8rem; font-weight: 600; }
 input:not([type=file]), select { min-width: 0; width: 100%; border: 1px solid #b9cbd9; color: #122d42; background: #fff; padding: .38rem .45rem; border-radius: 4px; }
 .policy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .85rem 0; }
+.switch-field { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: .45rem; font-weight: 500; }
+.switch-field input[type=checkbox] { width: auto; min-width: 1.05rem; height: 1.05rem; margin-top: .08rem; }
+.switch-field span { font-weight: 400; color: #4b5e71; }
 .tick-field { margin-bottom: .75rem; }
 .primary { background: var(--accent); border-color: var(--accent); color: #fff; width: 100%; }
 details { margin-top: .85rem; padding-top: .65rem; border-top: 1px solid var(--line); font-size: .85rem; }
