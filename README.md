@@ -40,4 +40,12 @@ python3 -m tools.observe replay
 python3 -m tools.observe restore
 ```
 
-`tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。可选操作及验证入口在 `.project-runtime.json`。自动化测试套件延后。
+`tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。可选操作及验证入口在 `.project-runtime.json`。
+
+另有可重复运行的复核验证套件，使用固定录制与独立期望：
+
+```bash
+python3 verify/run.py
+```
+
+它从临时目录启动两个本机实例，经公开接口逐项核对四时间戳计算、来源窗口、见证选样、刻度 10 的端点相接共识、刻度 20 的同上游接力支撑、刻度 24 的等峰弃权与保持借用旧锚，并核对明细 CSV、保存的回放与复核件；两份带有效摘要的同域误计/选错交换篡改件必须被拒绝。说明见 `verify/README.md`。

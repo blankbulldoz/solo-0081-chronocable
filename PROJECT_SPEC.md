@@ -17,4 +17,4 @@
 
 ## 职责与接口
 
-`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。
+`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。`verify/` 提供可重复运行的复核验证套件：固定录制、独立期望算术、临时实例与篡改读回检查。
