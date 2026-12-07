@@ -15,6 +15,11 @@
 - 策略对照使用同一录制和同一组刻度，逐点列出状态、候选区间和实际授时区间的变化。证据页能回看当轮窗口、候选见证和保持锚点。失锁段按回放观测点归并，端点只是观测刻度。结束时仍未恢复的段给出右删失标志。
 - 规范化录制及重放输入使用 JSON 的 SHA-256 内容地址，重放结论存储在本机 SQLite。复核件包含录制、策略、刻度、结论和摘要。导入时校验格式及摘要，完整独立重放再原子保存两项。CSV 明细按刻度保留授时区间、候选票数、锚点年龄和指纹。空界留空，零偏移用数值 0。
 
+## 窗口访问层
+
+- 交换的录制次序（同刻度按交换 ID 升序）和测量结果只在录制索引中构造一次，录制索引本身不可变，可被任意多个读取者共用。来源窗口访问层从索引派生：按目标刻度直读的 `view` / `views` 是纯函数，只依赖目标刻度与该次调用给出的策略；按刻度顺序推进的 `walk` 返回独立游标，逐来源复用上一观测点的窗口末尾位置。
+- 一次有序回放持有自己的游标与 `Discipline`，二者不进入回放结果、不跨回放共享；同一录制上的第二次回放、对照中的左右策略或并发 HTTP 请求因此互不干扰。任意顺序、重复刻度或跨策略查证的直读与对应有序回放的同一刻度逐项一致（窗口顺序、资格、入选交换与候选共识）。服务每次请求重建索引与访问层，重启后从 SQLite 读回旧回放与复核件也重建同样的窗口证据。
+
 ## 职责与接口
 
-`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。
+`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`indexing` 负责录制索引与共用的来源窗口访问层（直读与顺序游标）；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。

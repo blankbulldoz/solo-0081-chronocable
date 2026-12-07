@@ -1,9 +1,18 @@
 from .intervals import Interval
 
 
-def source_view(index, peer, at, policy):
+def source_view(peer, at, items, policy):
+    """Age the collected window and pick the representing eligible exchange.
+
+    ``items`` is the recorded window slice: already ordered by tick and then
+    exchange ID, including failed exchanges.  This function owns both policy
+    facts that belong to the source view: whether an exchange has crossed the
+    freshness limit (age equal to the limit is stale) and which eligible
+    exchange represents the source (lowest delay, then most recent tick, then
+    lexicographically smallest ID).
+    """
     rows = []
-    for item in index.window(peer, at, policy['window']):
+    for item in items:
         age = at - item['exchange']['at']
         measurement = item['measurement']
         status = measurement['status']
@@ -17,4 +26,4 @@ def source_view(index, peer, at, policy):
         })
     candidates = (row for row in rows if row['status'] == 'eligible')
     chosen = min(candidates, key=lambda row: (row['delay_x2'], -row['at'], row['id']), default=None)
-    return {'peer': index.peers[peer], 'at': at, 'window': rows, 'chosen': chosen}
+    return {'peer': peer, 'at': at, 'window': rows, 'chosen': chosen}

@@ -21,7 +21,7 @@ def verify(raw):
         raise InputError('复核件摘要不符')
     capture = recording(raw['capture'])
     claimed = fields(raw['replay'], 'id capture ticks policy frames result_digest', '复核件回放')
-    normalized = assemble(digest(capture), RecordingIndex(capture),
+    normalized = assemble(digest(capture), RecordingIndex(capture).windows(),
                           ticks(claimed['ticks'], capture['horizon']), policy(claimed['policy']))
     if freeze(capture, normalized)['digest'] != supplied:
         raise InputError('规范化录制或实际回放与复核件不符')

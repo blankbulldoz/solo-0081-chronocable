@@ -37,7 +37,8 @@ python3 -m chronocable --port 8784 --db state/chronocable.sqlite3
 ```bash
 python3 -m compileall -q chronocable tools
 python3 -m tools.observe replay
+python3 -m tools.observe windows
 python3 -m tools.observe restore
 ```
 
-`tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。可选操作及验证入口在 `.project-runtime.json`。自动化测试套件延后。
+`tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。`windows` 演示共用的来源窗口访问层：同一录制上一次有序回放与任意顺序 `source` / `decision` / `evidence` 查证在窗口顺序、资格、入选交换与候选上一致，并覆盖同刻多笔交换、鲜度界限、两个回放共用录制以及重启后读回事例。可选操作及验证入口在 `.project-runtime.json`。自动化测试套件延后。

@@ -1,7 +1,6 @@
 from . import bundle, captures, evidence, gaps, reports, runs
 from .canonical import fingerprint
 from .compare import compare
-from .filtering import source_view
 from .indexing import RecordingIndex
 from .policy import policy
 from .quorum import decide
@@ -11,6 +10,13 @@ from .values import integer
 
 
 class Service:
+    """HTTP-facing coordination.  No window or replay state lives here.
+
+    Each request builds a fresh ``RecordingIndex`` and derives the access layer
+    it needs, so concurrent requests and restarts never share mutable
+    cursors; durable state is only what ``store`` persists.
+    """
+
     def __init__(self, store):
         self.store = store
 
@@ -31,31 +37,32 @@ class Service:
         return RecordingIndex(self.capture(key)).exchange(exchange)
 
     def source(self, key, peer, at, raw_policy):
-        index, at, parsed = self._at(key, at, raw_policy)
-        return source_view(index, peer, at, parsed)
+        windows, at, parsed = self._at(key, at, raw_policy)
+        return windows.view(peer, at, parsed)
 
     def decision(self, key, at, raw_policy):
-        index, at, parsed = self._at(key, at, raw_policy)
-        return decide(index, at, parsed)
+        windows, at, parsed = self._at(key, at, raw_policy)
+        return decide(windows, at, parsed)
 
     def _at(self, key, at, raw_policy):
         capture = self.capture(key)
         at = integer(at, 0, capture['horizon'], '观测刻度')
-        return RecordingIndex(capture), at, policy(raw_policy)
+        return RecordingIndex(capture).windows(), at, policy(raw_policy)
 
     def replay(self, key, raw_ticks, raw_policy):
         capture = self.capture(key)
-        result = runs.assemble(key, RecordingIndex(capture), ticks(raw_ticks, capture['horizon']), policy(raw_policy))
+        result = runs.assemble(key, RecordingIndex(capture).windows(),
+                               ticks(raw_ticks, capture['horizon']), policy(raw_policy))
         with self.store.connect() as db:
             runs.save_run(db, result)
         return result
 
     def compare(self, key, raw_ticks, left_policy, right_policy):
         capture = self.capture(key)
-        index = RecordingIndex(capture)
+        windows = RecordingIndex(capture).windows()
         timeline = ticks(raw_ticks, capture['horizon'])
-        left = runs.assemble(key, index, timeline, policy(left_policy))
-        right = runs.assemble(key, index, timeline, policy(right_policy))
+        left = runs.assemble(key, windows, timeline, policy(left_policy))
+        right = runs.assemble(key, windows, timeline, policy(right_policy))
         with self.store.connect() as db:
             runs.save_run(db, left)
             runs.save_run(db, right)
@@ -67,7 +74,7 @@ class Service:
 
     def evidence(self, key, at):
         run = self.run(key)
-        return evidence.explain(RecordingIndex(self.capture(run['capture'])), run, at)
+        return evidence.explain(RecordingIndex(self.capture(run['capture'])).windows(), run, at)
 
     def gaps(self, key):
         return gaps.gaps(self.run(key)['frames'])

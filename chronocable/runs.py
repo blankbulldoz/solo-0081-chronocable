@@ -4,11 +4,17 @@ from .canonical import digest, json_bytes
 from .values import Missing
 
 
-def assemble(capture_key, index, ticks, policy):
+def assemble(capture_key, windows, ticks, policy):
+    """Assemble a replay, giving it a private source-window cursor.
+
+    ``windows`` is the recording's shared access layer.  ``walk`` derives the
+    ordered cursor that only this replay mutates, so a compare or a second
+    replay over the same recording cannot disturb this one's window state.
+    """
     from .replay import replay
 
     inputs = {'capture': capture_key, 'ticks': ticks, 'policy': policy}
-    frames = replay(index, ticks, policy)
+    frames = replay(windows.walk(policy), ticks, policy)
     return {'id': digest(inputs), **inputs, 'frames': frames, 'result_digest': digest(frames)}
 
 
