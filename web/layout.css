@@ -49,6 +49,11 @@ summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 .handoff a { text-decoration: none; text-align: center; }
 .handoff a[aria-disabled=true] { pointer-events: none; color: #587087; }
 .handoff .upload { justify-content: center; }
+.drill-pane .outage-rows { display: grid; gap: .45rem; margin: .7rem 0; }
+.outage-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .7fr) minmax(0, .7fr) auto; gap: .3rem; align-items: center; }
+.outage-row input, .outage-row select { padding: .3rem .35rem; }
+.drill-actions { display: grid; gap: .45rem; }
+.token-button { padding: .3rem .55rem; font-size: .8rem; }
 .section-heading { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
 @media (max-width: 760px) {
   .workbench { grid-template-columns: 1fr; }

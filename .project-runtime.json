@@ -44,6 +44,10 @@
       "command": "python3 -m tools.observe outage"
     },
     {
+      "workflow_id": "drill",
+      "command": "python3 -m tools.observe drill"
+    },
+    {
       "workflow_id": "seal",
       "command": "python3 -m tools.observe seal"
     },

@@ -1,4 +1,4 @@
-from . import bundle, captures, evidence, gaps, reports, runs
+from . import bundle, captures, drill_store, drills, evidence, gaps, reports, runs
 from .canonical import fingerprint
 from .compare import compare
 from .filtering import source_view
@@ -7,7 +7,7 @@ from .policy import policy
 from .quorum import decide
 from .recording import recording
 from .timeline import ticks
-from .values import integer
+from .values import fields, integer
 
 
 class Service:
@@ -60,6 +60,21 @@ class Service:
             runs.save_run(db, left)
             runs.save_run(db, right)
         return {'left': left['id'], 'right': right['id'], 'frames': compare(left['frames'], right['frames'])}
+
+    def drill(self, key, raw_ticks, raw_policy, raw_plan):
+        capture = self.capture(key)
+        result, drill_capture, base_run, drill_run = drills.run_drill(
+            capture, raw_ticks, raw_policy, raw_plan)
+        with self.store.connect() as db:
+            captures.save_capture(db, drill_capture)
+            runs.save_run(db, base_run)
+            runs.save_run(db, drill_run)
+            drill_store.save_drill(db, result)
+        return result
+
+    def drill_run(self, key):
+        with self.store.connect() as db:
+            return drill_store.read_drill(db, fingerprint(key, '演练 ID'))
 
     def run(self, key):
         with self.store.connect() as db:

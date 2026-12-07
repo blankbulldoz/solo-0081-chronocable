@@ -109,6 +109,21 @@ def observe(workflow, root, base):
         assert spans[0]['began_at'] == 13 and spans[0]['recovered_at'] == 25
         assert spans[-1]['right_censored'] and spans[-1]['recovered_at'] is None
         return '一个失锁段重新锁定；最终失锁段未恢复'
+    if workflow == 'drill':
+        plan = {'outages': [{'target': 'east', 'kind': 'link', 'begin': 1, 'end': 45}]}
+        drill = request(base, 'drills', body={**args, 'plan': plan})
+        hidden = {row['exchange']: row for row in drill['suppressed']}
+        assert set(hidden) == {'ford-1', 'mole-1', 'ford-4', 'mole-4',
+                               'mole-11', 'ford-24', 'mole-24'}
+        assert all(row['link'] == 'east' for row in hidden.values())
+        drill_frames = {frame['at']: frame for frame in drill['drill']['frames']}
+        assert drill_frames[4]['candidate']['votes'] == 1
+        assert {w['source'] for w in drill_frames[4]['candidate']['witnesses']} == {'reed', 'buoy'}
+        assert drill['drill']['first_lock_at'] is None
+        assert request(base, 'drill', {'id': drill['id']})['id'] == drill['id']
+        request(base, 'drills', body={**args, 'plan': {
+            'outages': [{'target': 'north', 'kind': 'link', 'begin': 0, 'end': 4}]}}, expected=400)
+        return 'east 断链同时隐藏 ford、mole，reed 保留且 delta 仅一票，演练全程未锁定'
     if workflow == 'handoff':
         stable = request(base, 'replay', body={**args, 'ticks': [24], 'policy': {**policy, 'acquire': 1}})
         point = request(base, 'report', {'run': stable['id']}, csv_body=True)

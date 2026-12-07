@@ -12,6 +12,11 @@ CREATE TABLE IF NOT EXISTS replays (
     capture TEXT NOT NULL REFERENCES recordings(digest),
     body TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS drills (
+    digest TEXT PRIMARY KEY,
+    capture TEXT NOT NULL REFERENCES recordings(digest),
+    body TEXT NOT NULL
+);
 '''
 
 

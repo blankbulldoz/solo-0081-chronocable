@@ -26,6 +26,7 @@ python3 -m chronocable --port 8784 --db state/chronocable.sqlite3
 | 获取默认策略 | `GET /api/defaults` | |
 | 创建及取回放 | `POST /api/replay`、`GET /api/run` | 创建传 `capture`、`ticks`、`policy`；取回传 `id` |
 | 对照 | `POST /api/compare` | `capture`、`ticks`、`left`、`right` |
+| 维护中断演练及取回 | `POST /api/drills`、`GET /api/drill` | 创建传 `capture`、`ticks`、`policy`、`plan`；取回传 `id` |
 | 取刻度和失锁证据 | `GET /api/evidence`、`GET /api/gaps` | `run`，证据还需 `at` |
 | 导出 | `GET /api/bundle`、`GET /api/report` | `run` |
 | 复算并导入 | `POST /api/verify` | 复核件对象 |
@@ -38,6 +39,13 @@ python3 -m chronocable --port 8784 --db state/chronocable.sqlite3
 python3 -m compileall -q chronocable tools
 python3 -m tools.observe replay
 python3 -m tools.observe restore
+python3 -m tools.drillcheck
 ```
 
 `tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。可选操作及验证入口在 `.project-runtime.json`。自动化测试套件延后。
+
+## 维护中断演练
+
+值班员可在维护窗口审批前，对一份已有录制提交若干段按链路（`kind: "link"`）或上游相关域（`kind: "upstream"`）标记的计划中断。每段为左闭右开整数区间 `[begin, end)`：收集刻度满足 `begin <= at < end` 且来源持有对应链路或上游标签的交换，演练时视为当时完全没有被采集。重叠中断可命中同一交换，但样本只消失一次；命中台账列出全部命中原因。
+
+`POST /api/drills` 与一次普通回放共用同一组刻度和策略，返回原回放与演练回放的逐刻度并排结果、两侧首次失锁/重新锁定刻度（或右删失未恢复原因）、被隐藏交换台账，以及演练录制摘要。窗口、代表样本、共识票数和获取/锁定/保持/失步状态全部由剩余记录重新计算：隐藏原第一名代表时窗口内旧样本会接替；中断结束后仍需连续积满 `acquire` 次共识才能重新锁定。演练录制、两侧回放和演练结论按内容地址原子保存，可通过 `GET /api/drill`、`GET /api/run`、`GET /api/evidence` 回查触发变化的交换与中断区间。`python3 -m tools.drillcheck` 覆盖东向断链、左闭右开边界、重叠命中、代表接替、重新获取门槛和未恢复原因。

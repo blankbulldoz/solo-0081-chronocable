@@ -55,6 +55,8 @@ def get(service, raw_url):
         return json_reply(service.decision(capture, at, settings))
     if path == '/api/run':
         return json_reply(service.run(one(query, 'id')))
+    if path == '/api/drill':
+        return json_reply(service.drill_run(one(query, 'id')))
     if path == '/api/evidence':
         return json_reply(service.evidence(one(query, 'run'), tick(query)))
     if path == '/api/gaps':
@@ -75,6 +77,9 @@ def post(service, path, raw):
     if path == '/api/compare':
         body = fields(raw, 'capture ticks left right', '对照输入')
         return json_reply(service.compare(body['capture'], body['ticks'], body['left'], body['right']))
+    if path == '/api/drills':
+        body = fields(raw, 'capture ticks policy plan', '中断演练输入')
+        return json_reply(service.drill(body['capture'], body['ticks'], body['policy'], body['plan']))
     if path == '/api/verify':
         return json_reply(service.restore(raw))
     raise Missing('接口不存在')

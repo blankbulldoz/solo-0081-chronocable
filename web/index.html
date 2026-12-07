@@ -29,6 +29,15 @@
           <details><summary>对照另一套策略</summary><div id="alternate" class="policy"></div><button id="compare" type="button">计算对照</button></details>
         </form>
         <section class="pane handoff"><h2>复核交接</h2><div class="handoff-actions"><a id="bundle" aria-disabled="true">封存复核件</a><a id="report" aria-disabled="true">导出刻度 CSV</a><label class="upload">复算外来复核件<input type="file" id="verify-file" accept=".json,application/json"></label></div></section>
+        <section class="pane drill-pane" aria-labelledby="drill-heading">
+          <h2 id="drill-heading">维护中断演练</h2>
+          <p class="muted">按链路或上游提交左闭右开计划中断，落入区间的交换视为未采集；两次回放共用同一组刻度与策略。</p>
+          <div id="outage-rows" class="outage-rows"></div>
+          <div class="drill-actions">
+            <button id="add-outage" type="button">添加中断段</button>
+            <button id="run-drill" type="button" class="primary">开始演练</button>
+          </div>
+        </section>
       </aside>
       <div class="main-track">
         <section class="pane timeline" aria-labelledby="timeline-heading">
@@ -44,6 +53,7 @@
           <section id="exchange" class="exchange" hidden aria-label="交换原始证据"></section>
         </section>
         <section id="comparison" class="pane" hidden aria-label="策略差异"></section>
+        <section id="drill-result" class="pane" hidden aria-label="中断演练结果"></section>
       </div>
     </div>
   </main>

@@ -3,6 +3,7 @@ import {node} from './format.js';
 import {renderExchange, renderProof} from './proof.js';
 import * as settings from './settings.js';
 import {renderComparison, renderGaps, renderStrip} from './strip.js';
+import {addOutageRow, readPlan, renderDrill} from './drill.js';
 
 const byId = id => document.getElementById(id);
 const mainPolicy = byId('policy');
@@ -15,6 +16,7 @@ const tickInput = byId('ticks');
 const proof = {stamp: byId('frame-stamp'), result: byId('result'), plot: byId('plot'),
   sources: byId('source-table'), exchange: byId('exchange')};
 let capture = null;
+let capturePeers = [];
 let run = null;
 let busy = false;
 let evidenceRequest = 0;
@@ -78,10 +80,25 @@ async function showRun(result) {
   await select(first.at);
 }
 
+async function showDrill(result) {
+  const drillRun = await api(query('run', {id: result.drill.run}));
+  run = drillRun;
+  byId('gaps').replaceChildren();
+  reportLinks(drillRun.id);
+  renderDrill(byId('drill-result'), result, async (runId, frames) => {
+    const current = await api(query('run', {id: runId}));
+    run = current;
+    const first = frames.find(frame => frame.state === 'locked') || frames[0];
+    await select(first.at);
+  });
+  status('中断演练已按剩余记录完整重算并封存。');
+}
+
 async function choose(id, resetTicks = true) {
   const data = await api(query('capture', {id}));
   ++evidenceRequest;
   capture = id;
+  capturePeers = data.peers;
   run = null;
   byId('capture-title').textContent = data.label;
   byId('capture-summary').textContent = `${data.peers.length} 个来源 · ${data.exchanges.length} 条交换 · 刻度 0–${data.horizon}`;
@@ -90,6 +107,9 @@ async function choose(id, resetTicks = true) {
   captureList.value = id;
   timeline.replaceChildren();
   byId('gaps').replaceChildren();
+  byId('outage-rows').replaceChildren();
+  addOutageRow(byId('outage-rows'), capturePeers);
+  byId('drill-result').hidden = true;
   proof.result.replaceChildren(node('p', '计算回放后查看证据。', 'muted'));
   proof.stamp.textContent = '';
   proof.sources.replaceChildren();
@@ -130,6 +150,16 @@ captureList.addEventListener('change', () => action(async () => {
   if (!captureList.value) { captureList.value = capture || ''; status('请选择一份已导入录制。'); return; }
   await choose(captureList.value);
   status('录制已选中。');
+}));
+byId('add-outage').addEventListener('click', () => action(async () => {
+  if (!capture) throw new Error('请先载入录制');
+  addOutageRow(byId('outage-rows'), capturePeers);
+}));
+byId('run-drill').addEventListener('click', () => action(async () => {
+  if (!byId('controls').reportValidity()) { status('请检查策略字段。', true); return; }
+  const plan = readPlan(byId('outage-rows'));
+  const result = await api('drills', {...input(), policy: settings.read(mainPolicy), plan});
+  await showDrill(result);
 }));
 byId('example').addEventListener('click', () => action(async () => {
   // Use the raw text to retain integer timestamps through the browser.

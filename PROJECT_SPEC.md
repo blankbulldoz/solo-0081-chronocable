@@ -13,8 +13,10 @@
 
 - 录制内显式升序刻度独立求候选。连续 `acquire` 次取得共识后进入锁定，锁定态遇到新共识可刷新锚点，未超过时限的保持态也可直接恢复；锁定态的稀疏刻度之间没有隐式观测。缺乏共识会清空获取计数。旧锚点年龄严格小于 `hold` 可保持，按固定 `drift` 扩张误差界，否则失步。曾锁定但已失步的记录保留最后锚点作解释，重新锁定须走获取门槛。所有策略刻度值均按录制刻度计量，`drift` 的单位为微秒/刻度。
 - 策略对照使用同一录制和同一组刻度，逐点列出状态、候选区间和实际授时区间的变化。证据页能回看当轮窗口、候选见证和保持锚点。失锁段按回放观测点归并，端点只是观测刻度。结束时仍未恢复的段给出右删失标志。
+- 维护中断演练接收一段或多段按链路或上游相关域标记的计划中断，每段为左闭右开整数区间 `[begin, end)`；收集刻度落入区间且来源标签匹配的交换视为当时完全没有被采集。重叠中断可命中同一交换，样本只消失一次，台账保留全部命中原因。演练从剩余记录重建录制，并用与原回放完全相同的一组刻度和策略重算窗口、代表样本、共识、获取计数与锁定轨迹。
+- 演练并排给出原回放与演练回放的逐刻度状态、候选与授时界，两侧首次失锁刻度、重新锁定刻度，以及右删失段的未恢复原因（含从未锁定、保持预算内、获取未满）。被隐藏交换台账和逐刻度生效中断支持回查触发变化的交换与区间；演练录制、两侧回放和演练结论按内容地址原子持久化，重复提交幂等。
 - 规范化录制及重放输入使用 JSON 的 SHA-256 内容地址，重放结论存储在本机 SQLite。复核件包含录制、策略、刻度、结论和摘要。导入时校验格式及摘要，完整独立重放再原子保存两项。CSV 明细按刻度保留授时区间、候选票数、锚点年龄和指纹。空界留空，零偏移用数值 0。
 
 ## 职责与接口
 
-`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。
+`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`drills / drill_store` 负责维护中断演练的隐藏台账与并排重算；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。
