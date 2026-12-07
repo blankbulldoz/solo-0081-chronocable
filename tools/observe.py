@@ -12,6 +12,8 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from chronocable.canonical import digest
+from chronocable.compare import acquisition_segments, resolve_reference
+from chronocable.paths import EXAMPLES_DIR
 from chronocable.server import Server
 from chronocable.service import Service
 from chronocable.store import Store
@@ -46,6 +48,132 @@ def request(base, path, params=None, body=None, expected=200, csv_body=False):
         if response.status != expected:
             raise RuntimeError(f'{path} returned {response.status}, expected {expected}: {value[:400]}')
         return value if csv_body else json.loads(value)
+
+
+def observe_two_side(base):
+    """两份录制、不同采样间距、一侧锁定附近漏采的端到端核对。"""
+    scenario = json.loads((EXAMPLES_DIR / 'two-side-scenario.json').read_text(encoding='utf-8'))
+    recordings = {
+        name: json.loads((EXAMPLES_DIR / f'side-{name}.json').read_text(encoding='utf-8'))
+        for name in ('west', 'east')
+    }
+    served = request(base, 'two-side-example')
+    assert set(served['recordings']) == {'west', 'east'}
+    assert served['scenario']['checks'] == scenario['checks']
+
+    ids = {name: request(base, 'captures', body=recordings[name])['id'] for name in recordings}
+    file_ids = {f'side-{name}.json': key for name, key in ids.items()}
+    left_cap = file_ids[scenario['sides']['left']['recording']]
+    right_cap = file_ids[scenario['sides']['right']['recording']]
+
+    def side_body(side_name, capture_id):
+        spec = scenario['sides'][side_name]
+        return {'capture': capture_id, 'ticks': spec['ticks'], 'policy': spec['policy'],
+                'shift': spec['shift'], 'gaps': spec['gaps']}
+
+    body = {'checks': scenario['checks'], 'max_age': scenario['max_age'],
+            'sides': {'left': side_body('left', left_cap), 'right': side_body('right', right_cap)}}
+    result = request(base, 'compare-sides', body=body)
+    assert result['summary'] == {'check_count': 29, 'comparable_count': 19,
+                                 'incomparable_count': 10, 'divergent_count': 10}, result['summary']
+
+    first = result['first_divergence']
+    assert first['at'] == 6 and first['index'] == 3 and first['kinds'] == ['state', 'interval']
+    assert first['left'] == {'ref_at': 4, 'common_at': 4, 'age': 2, 'state': 'locked',
+                             'interval_x2': [-22, 22]}
+    assert first['right']['ref_at'] == 0 and first['right']['state'] == 'acquiring'
+    assert first['right']['interval_x2'] is None
+    assert result['divergence_ranges'] == [
+        {'start_at': 6, 'end_at': 24, 'count': 10, 'indexes': list(range(3, 13))}]
+
+    ranges = result['incomparable_ranges']
+    assert ranges[0] == {'start_at': 0, 'end_at': 4, 'count': 3, 'indexes': [0, 1, 2],
+                         'sides': ['right'], 'reasons': ['outside_domain'],
+                         'reason_labels': ['检查位置超出该侧录制的原生刻度范围']}
+    assert ranges[1]['start_at'] == 32 and ranges[1]['end_at'] == 44
+    assert ranges[1]['sides'] == ['right']
+    assert set(ranges[1]['reasons']) == {'crosses_gap', 'in_gap'}
+
+    rows = {row['at']: row for row in result['rows']}
+    assert rows[32]['right']['reason'] == 'in_gap'
+    assert rows[32]['right']['gap'] == {'start': 26, 'end': 34}
+    assert rows[42]['right']['reason'] == 'crosses_gap'
+    assert rows[42]['right']['ref_at'] == 20
+    assert rows[46]['comparable'] and rows[46]['right']['ref_at'] == 40
+    assert rows[46]['right']['state'] == 'locked'
+    assert rows[56]['comparable'] and rows[56]['left']['ref_at'] == 52
+    assert rows[56]['right']['ref_at'] == 50
+    for row in result['rows']:
+        for name in ('left', 'right'):
+            ref = row[name]
+            if ref.get('ok'):
+                assert ref['age'] == row['at'] - ref['common_at']
+                assert ref['common_at'] == ref['ref_at'] + result['sides'][name]['shift']
+
+    run_ids = {name: result['sides'][name]['run'] for name in ('left', 'right')}
+
+    # 补充（甚至加密到逐刻度的）公共检查刻度只进入对齐层，不改变任一侧回放指纹。
+    sparse = {'checks': [6, 26, 46], 'max_age': 12,
+              'sides': {'left': side_body('left', left_cap), 'right': side_body('right', right_cap)}}
+    sparse_result = request(base, 'compare-sides', body=sparse)
+    assert {n: sparse_result['sides'][n]['run'] for n in ('left', 'right')} == run_ids
+    dense = json.loads(json.dumps(body))
+    dense['checks'] = list(range(0, 57))
+    dense_result = request(base, 'compare-sides', body=dense)
+    assert {n: dense_result['sides'][n]['run'] for n in ('left', 'right')} == run_ids
+
+    # 两侧回放与独立 /api/replay 完全一致，状态轨迹只由各自原生刻度推进。
+    for side_name, cap, spec_name in (('left', left_cap, 'left'), ('right', right_cap, 'right')):
+        spec = scenario['sides'][spec_name]
+        replay = request(base, 'replay',
+                         body={'capture': cap, 'ticks': spec['ticks'], 'policy': spec['policy']})
+        assert replay['id'] == run_ids[side_name]
+        stored = request(base, 'run', {'id': run_ids[side_name]})
+        assert stored['frames'] == replay['frames']
+
+    west_run = request(base, 'run', {'id': run_ids['left']})
+    east_run = request(base, 'run', {'id': run_ids['right']})
+    assert [frame['at'] for frame in west_run['frames']][:3] == [0, 4, 8]
+    assert [frame['state'] for frame in west_run['frames'][:3]] == ['acquiring', 'locked', 'locked']
+    assert all(frame['state'] == 'locked' for frame in west_run['frames'][1:])
+    assert [frame['at'] for frame in east_run['frames']] == [0, 10, 20, 40, 50]
+    assert [frame['state'] for frame in east_run['frames']] == [
+        'acquiring', 'acquiring', 'locked', 'locked', 'locked']
+
+    # 最大引用年龄：c=14 时东乙引用刻度 0，年龄 8 > 3，记 too_old；甲侧年龄 2 仍可比。
+    aged = request(base, 'compare-sides', body={
+        'checks': [14], 'max_age': 3,
+        'sides': {'left': side_body('left', left_cap), 'right': side_body('right', right_cap)}})
+    aged_row = aged['rows'][0]
+    assert not aged_row['comparable']
+    assert aged_row['left']['ok'] and aged_row['left']['ref_at'] == 12 and aged_row['left']['age'] == 2
+    assert not aged_row['right']['ok'] and aged_row['right']['reason'] == 'too_old'
+    assert aged_row['right']['ref_at'] == 0 and aged_row['right']['age'] == 8
+
+    # 对齐核心对其余原因码的直接覆盖。
+    west_side = {'frames': west_run['frames'], 'gaps': [],
+                 'segments': acquisition_segments(56, []), 'shift': 0, 'horizon': 56}
+    ref = resolve_reference(west_side, 10, 12)
+    assert ref['ok'] and ref['ref_at'] == 8 and ref['age'] == 2
+    synthetic_frame = {'at': 20, 'state': 'locked', 'streak': 2, 'interval_x2': [0, 0],
+                       'anchor': None, 'anchor_age': 0, 'candidate': {'status': 'consensus'}}
+    synthetic = {'frames': [synthetic_frame], 'gaps': [],
+                 'segments': acquisition_segments(100, []), 'shift': 0, 'horizon': 100}
+    assert resolve_reference(synthetic, 10, 5)['reason'] == 'no_reference'
+    assert resolve_reference(synthetic, -5, 5)['reason'] == 'outside_domain'
+    gapped = {'frames': east_run['frames'], 'gaps': [{'start': 26, 'end': 34}],
+              'segments': acquisition_segments(60, [{'start': 26, 'end': 34}]),
+              'shift': 6, 'horizon': 60}
+    assert resolve_reference(gapped, 36, 12)['reason'] == 'in_gap'
+    assert resolve_reference(gapped, 42, 12)['reason'] == 'crosses_gap'
+
+    # 请求合同：缺字段与非递增检查刻度均拒绝。
+    request(base, 'compare-sides', body={'checks': [1], 'max_age': 5}, expected=400)
+    bad_checks = json.loads(json.dumps(body))
+    bad_checks['checks'] = [5, 5]
+    request(base, 'compare-sides', body=bad_checks, expected=400)
+    return ('两份录制按各自原生刻度推进；密采样甲侧刻度 4 锁定、疏采样漏采的乙侧刻度 20 锁定；'
+            '首歧见于公共刻度 6，缺口 [32,44] 公共区间不可比，补充检查不改变两侧锁定轨迹')
 
 
 def observe(workflow, root, base):
@@ -89,6 +217,8 @@ def observe(workflow, root, base):
         assert edge['at'] == 13 and edge['left']['state'] == 'holding' and edge['right']['state'] == 'unsynchronized'
         assert not edge['candidate_changed'] and edge['output_changed']
         return '固定输入下候选一致，保持策略造成刻度 13 的授时差异'
+    if workflow == 'twoside':
+        return observe_two_side(base)
     run = request(base, 'replay', body=args)
     run_args = {'run': run['id']}
     frames = {frame['at']: frame for frame in run['frames']}

@@ -1,0 +1,192 @@
+{
+  "format": 1,
+  "label": "东机房乙侧切换录制（疏采样且锁定附近漏采）",
+  "horizon": 60,
+  "peers": [
+    {
+      "id": "ereed",
+      "label": "东乙·芦湾",
+      "upstream": "dom-delta",
+      "link": "east"
+    },
+    {
+      "id": "eford",
+      "label": "东乙·浅滩",
+      "upstream": "dom-delta",
+      "link": "east"
+    },
+    {
+      "id": "emole",
+      "label": "东乙·石堤",
+      "upstream": "dom-ridge",
+      "link": "east"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "ereed-0",
+      "source": "ereed",
+      "at": 0,
+      "status": "reply",
+      "t1": 2000000,
+      "t2": 2000010,
+      "t3": 2000012,
+      "t4": 2000022,
+      "upstream_error": 1
+    },
+    {
+      "id": "eford-0",
+      "source": "eford",
+      "at": 0,
+      "status": "reply",
+      "t1": 2000000,
+      "t2": 2000010,
+      "t3": 2000012,
+      "t4": 2000022,
+      "upstream_error": 1
+    },
+    {
+      "id": "emole-0",
+      "source": "emole",
+      "at": 0,
+      "status": "reply",
+      "t1": 2000000,
+      "t2": 2000010,
+      "t3": 2000012,
+      "t4": 2000022,
+      "upstream_error": 1
+    },
+    {
+      "id": "ereed-10",
+      "source": "ereed",
+      "at": 10,
+      "status": "reply",
+      "t1": 2100000,
+      "t2": 2100010,
+      "t3": 2100012,
+      "t4": 2100022,
+      "upstream_error": 1
+    },
+    {
+      "id": "eford-10",
+      "source": "eford",
+      "at": 10,
+      "status": "reply",
+      "t1": 2100000,
+      "t2": 2100010,
+      "t3": 2100012,
+      "t4": 2100022,
+      "upstream_error": 1
+    },
+    {
+      "id": "emole-10",
+      "source": "emole",
+      "at": 10,
+      "status": "reply",
+      "t1": 2100000,
+      "t2": 2100010,
+      "t3": 2100012,
+      "t4": 2100022,
+      "upstream_error": 1
+    },
+    {
+      "id": "ereed-20",
+      "source": "ereed",
+      "at": 20,
+      "status": "reply",
+      "t1": 2200000,
+      "t2": 2200010,
+      "t3": 2200012,
+      "t4": 2200022,
+      "upstream_error": 1
+    },
+    {
+      "id": "eford-20",
+      "source": "eford",
+      "at": 20,
+      "status": "reply",
+      "t1": 2200000,
+      "t2": 2200010,
+      "t3": 2200012,
+      "t4": 2200022,
+      "upstream_error": 1
+    },
+    {
+      "id": "emole-20",
+      "source": "emole",
+      "at": 20,
+      "status": "reply",
+      "t1": 2200000,
+      "t2": 2200010,
+      "t3": 2200012,
+      "t4": 2200022,
+      "upstream_error": 1
+    },
+    {
+      "id": "ereed-40",
+      "source": "ereed",
+      "at": 40,
+      "status": "reply",
+      "t1": 2400000,
+      "t2": 2400010,
+      "t3": 2400012,
+      "t4": 2400022,
+      "upstream_error": 1
+    },
+    {
+      "id": "eford-40",
+      "source": "eford",
+      "at": 40,
+      "status": "reply",
+      "t1": 2400000,
+      "t2": 2400010,
+      "t3": 2400012,
+      "t4": 2400022,
+      "upstream_error": 1
+    },
+    {
+      "id": "emole-40",
+      "source": "emole",
+      "at": 40,
+      "status": "reply",
+      "t1": 2400000,
+      "t2": 2400010,
+      "t3": 2400012,
+      "t4": 2400022,
+      "upstream_error": 1
+    },
+    {
+      "id": "ereed-50",
+      "source": "ereed",
+      "at": 50,
+      "status": "reply",
+      "t1": 2500000,
+      "t2": 2500010,
+      "t3": 2500012,
+      "t4": 2500022,
+      "upstream_error": 1
+    },
+    {
+      "id": "eford-50",
+      "source": "eford",
+      "at": 50,
+      "status": "reply",
+      "t1": 2500000,
+      "t2": 2500010,
+      "t3": 2500012,
+      "t4": 2500022,
+      "upstream_error": 1
+    },
+    {
+      "id": "emole-50",
+      "source": "emole",
+      "at": 50,
+      "status": "reply",
+      "t1": 2500000,
+      "t2": 2500010,
+      "t3": 2500012,
+      "t4": 2500022,
+      "upstream_error": 1
+    }
+  ]
+}

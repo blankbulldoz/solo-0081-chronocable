@@ -36,6 +36,10 @@
       "command": "python3 -m tools.observe compare"
     },
     {
+      "workflow_id": "twoside",
+      "command": "python3 -m tools.observe twoside"
+    },
+    {
       "workflow_id": "explain",
       "command": "python3 -m tools.observe explain"
     },

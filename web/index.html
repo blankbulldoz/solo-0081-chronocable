@@ -44,6 +44,64 @@
           <section id="exchange" class="exchange" hidden aria-label="交换原始证据"></section>
         </section>
         <section id="comparison" class="pane" hidden aria-label="策略差异"></section>
+        <section id="cross-compare" class="pane cross-pane" aria-labelledby="cross-heading">
+          <div class="section-heading">
+            <h2 id="cross-heading">两侧录制对照 · 跨机房切换</h2>
+            <div class="legend"><span class="locked">锁定</span><span class="holding">保持</span><span class="unavailable">获取/失步/不可比</span></div>
+          </div>
+          <p class="muted cross-hint">机房两侧各一份切换录制：为每侧分别选择原生回放刻度、策略、到公共时间轴的整数平移量与已知采集缺口。两侧仍只在各自原生刻度推进授时状态；公共检查刻度仅用于对齐展示，不参与任一侧回放。对齐借用同一采集段内最近一个已发生的原生帧，引用超龄、检查点落入缺口或跨缺口借帧均记为不可比。</p>
+          <form id="cross-controls" class="cross-form">
+            <div class="cross-side" id="cross-left-pane">
+              <h3>甲侧（左录制）</h3>
+              <label class="cross-capture-field">录制
+                <select id="cross-left-capture"><option value="">选择录制</option></select>
+              </label>
+              <div id="cross-left-policy" class="policy cross-policy"></div>
+              <label class="tick-field">原生回放刻度
+                <input id="cross-left-ticks" required placeholder="0, 4, 8, 12">
+              </label>
+              <div class="cross-field-row">
+                <label>到公共轴平移（公共刻度 = 原生刻度 + 平移）
+                  <input id="cross-left-shift" type="number" step="1" value="0" required>
+                </label>
+                <label>已知采集缺口（原生闭区间，如 26-34；多个用逗号分隔）
+                  <input id="cross-left-gaps" placeholder="留空表示无缺口">
+                </label>
+              </div>
+            </div>
+            <div class="cross-side" id="cross-right-pane">
+              <h3>乙侧（右录制）</h3>
+              <label class="cross-capture-field">录制
+                <select id="cross-right-capture"><option value="">选择录制</option></select>
+              </label>
+              <div id="cross-right-policy" class="policy cross-policy"></div>
+              <label class="tick-field">原生回放刻度
+                <input id="cross-right-ticks" required placeholder="0, 10, 20, 40">
+              </label>
+              <div class="cross-field-row">
+                <label>到公共轴平移（公共刻度 = 原生刻度 + 平移）
+                  <input id="cross-right-shift" type="number" step="1" value="0" required>
+                </label>
+                <label>已知采集缺口（原生闭区间，如 26-34；多个用逗号分隔）
+                  <input id="cross-right-gaps" placeholder="留空表示无缺口">
+                </label>
+              </div>
+            </div>
+            <div class="cross-global">
+              <label class="tick-field">公共检查刻度
+                <input id="cross-checks" required placeholder="0, 2, 4, 6">
+              </label>
+              <label>最大引用年龄（整数刻度，年龄等于上限仍可比）
+                <input id="cross-max-age" type="number" min="0" step="1" value="12" required>
+              </label>
+              <div class="cross-actions">
+                <button id="cross-example" type="button">载入两侧示例</button>
+                <button id="cross-run" type="submit" class="primary">计算两侧对照</button>
+              </div>
+            </div>
+          </form>
+          <div id="cross-result"></div>
+        </section>
       </div>
     </div>
   </main>

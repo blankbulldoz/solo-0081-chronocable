@@ -40,6 +40,8 @@ def get(service, raw_url):
         return json_reply(service.list())
     if path == '/api/example':
         return Reply(EXAMPLE.read_bytes())
+    if path == '/api/two-side-example':
+        return json_reply(service.two_side_example())
     if path == '/api/defaults':
         return json_reply(DEFAULT)
     if path == '/api/capture':
@@ -75,6 +77,8 @@ def post(service, path, raw):
     if path == '/api/compare':
         body = fields(raw, 'capture ticks left right', '对照输入')
         return json_reply(service.compare(body['capture'], body['ticks'], body['left'], body['right']))
+    if path == '/api/compare-sides':
+        return json_reply(service.compare_sides(raw))
     if path == '/api/verify':
         return json_reply(service.restore(raw))
     raise Missing('接口不存在')

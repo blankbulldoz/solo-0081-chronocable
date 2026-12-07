@@ -1,0 +1,489 @@
+{
+  "format": 1,
+  "label": "西机房甲侧切换录制（密采样）",
+  "horizon": 56,
+  "peers": [
+    {
+      "id": "wreed",
+      "label": "西甲·芦湾",
+      "upstream": "dom-delta",
+      "link": "west"
+    },
+    {
+      "id": "wford",
+      "label": "西甲·浅滩",
+      "upstream": "dom-delta",
+      "link": "west"
+    },
+    {
+      "id": "wmole",
+      "label": "西甲·石堤",
+      "upstream": "dom-ridge",
+      "link": "west"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "wreed-0",
+      "source": "wreed",
+      "at": 0,
+      "status": "reply",
+      "t1": 2000000,
+      "t2": 2000010,
+      "t3": 2000012,
+      "t4": 2000022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-0",
+      "source": "wford",
+      "at": 0,
+      "status": "reply",
+      "t1": 2000000,
+      "t2": 2000010,
+      "t3": 2000012,
+      "t4": 2000022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-0",
+      "source": "wmole",
+      "at": 0,
+      "status": "reply",
+      "t1": 2000000,
+      "t2": 2000010,
+      "t3": 2000012,
+      "t4": 2000022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-4",
+      "source": "wreed",
+      "at": 4,
+      "status": "reply",
+      "t1": 2040000,
+      "t2": 2040010,
+      "t3": 2040012,
+      "t4": 2040022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-4",
+      "source": "wford",
+      "at": 4,
+      "status": "reply",
+      "t1": 2040000,
+      "t2": 2040010,
+      "t3": 2040012,
+      "t4": 2040022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-4",
+      "source": "wmole",
+      "at": 4,
+      "status": "reply",
+      "t1": 2040000,
+      "t2": 2040010,
+      "t3": 2040012,
+      "t4": 2040022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-8",
+      "source": "wreed",
+      "at": 8,
+      "status": "reply",
+      "t1": 2080000,
+      "t2": 2080010,
+      "t3": 2080012,
+      "t4": 2080022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-8",
+      "source": "wford",
+      "at": 8,
+      "status": "reply",
+      "t1": 2080000,
+      "t2": 2080010,
+      "t3": 2080012,
+      "t4": 2080022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-8",
+      "source": "wmole",
+      "at": 8,
+      "status": "reply",
+      "t1": 2080000,
+      "t2": 2080010,
+      "t3": 2080012,
+      "t4": 2080022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-12",
+      "source": "wreed",
+      "at": 12,
+      "status": "reply",
+      "t1": 2120000,
+      "t2": 2120010,
+      "t3": 2120012,
+      "t4": 2120022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-12",
+      "source": "wford",
+      "at": 12,
+      "status": "reply",
+      "t1": 2120000,
+      "t2": 2120010,
+      "t3": 2120012,
+      "t4": 2120022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-12",
+      "source": "wmole",
+      "at": 12,
+      "status": "reply",
+      "t1": 2120000,
+      "t2": 2120010,
+      "t3": 2120012,
+      "t4": 2120022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-16",
+      "source": "wreed",
+      "at": 16,
+      "status": "reply",
+      "t1": 2160000,
+      "t2": 2160010,
+      "t3": 2160012,
+      "t4": 2160022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-16",
+      "source": "wford",
+      "at": 16,
+      "status": "reply",
+      "t1": 2160000,
+      "t2": 2160010,
+      "t3": 2160012,
+      "t4": 2160022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-16",
+      "source": "wmole",
+      "at": 16,
+      "status": "reply",
+      "t1": 2160000,
+      "t2": 2160010,
+      "t3": 2160012,
+      "t4": 2160022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-20",
+      "source": "wreed",
+      "at": 20,
+      "status": "reply",
+      "t1": 2200000,
+      "t2": 2200010,
+      "t3": 2200012,
+      "t4": 2200022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-20",
+      "source": "wford",
+      "at": 20,
+      "status": "reply",
+      "t1": 2200000,
+      "t2": 2200010,
+      "t3": 2200012,
+      "t4": 2200022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-20",
+      "source": "wmole",
+      "at": 20,
+      "status": "reply",
+      "t1": 2200000,
+      "t2": 2200010,
+      "t3": 2200012,
+      "t4": 2200022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-24",
+      "source": "wreed",
+      "at": 24,
+      "status": "reply",
+      "t1": 2240000,
+      "t2": 2240010,
+      "t3": 2240012,
+      "t4": 2240022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-24",
+      "source": "wford",
+      "at": 24,
+      "status": "reply",
+      "t1": 2240000,
+      "t2": 2240010,
+      "t3": 2240012,
+      "t4": 2240022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-24",
+      "source": "wmole",
+      "at": 24,
+      "status": "reply",
+      "t1": 2240000,
+      "t2": 2240010,
+      "t3": 2240012,
+      "t4": 2240022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-28",
+      "source": "wreed",
+      "at": 28,
+      "status": "reply",
+      "t1": 2280000,
+      "t2": 2280010,
+      "t3": 2280012,
+      "t4": 2280022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-28",
+      "source": "wford",
+      "at": 28,
+      "status": "reply",
+      "t1": 2280000,
+      "t2": 2280010,
+      "t3": 2280012,
+      "t4": 2280022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-28",
+      "source": "wmole",
+      "at": 28,
+      "status": "reply",
+      "t1": 2280000,
+      "t2": 2280010,
+      "t3": 2280012,
+      "t4": 2280022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-32",
+      "source": "wreed",
+      "at": 32,
+      "status": "reply",
+      "t1": 2320000,
+      "t2": 2320010,
+      "t3": 2320012,
+      "t4": 2320022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-32",
+      "source": "wford",
+      "at": 32,
+      "status": "reply",
+      "t1": 2320000,
+      "t2": 2320010,
+      "t3": 2320012,
+      "t4": 2320022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-32",
+      "source": "wmole",
+      "at": 32,
+      "status": "reply",
+      "t1": 2320000,
+      "t2": 2320010,
+      "t3": 2320012,
+      "t4": 2320022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-36",
+      "source": "wreed",
+      "at": 36,
+      "status": "reply",
+      "t1": 2360000,
+      "t2": 2360010,
+      "t3": 2360012,
+      "t4": 2360022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-36",
+      "source": "wford",
+      "at": 36,
+      "status": "reply",
+      "t1": 2360000,
+      "t2": 2360010,
+      "t3": 2360012,
+      "t4": 2360022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-36",
+      "source": "wmole",
+      "at": 36,
+      "status": "reply",
+      "t1": 2360000,
+      "t2": 2360010,
+      "t3": 2360012,
+      "t4": 2360022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-40",
+      "source": "wreed",
+      "at": 40,
+      "status": "reply",
+      "t1": 2400000,
+      "t2": 2400010,
+      "t3": 2400012,
+      "t4": 2400022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-40",
+      "source": "wford",
+      "at": 40,
+      "status": "reply",
+      "t1": 2400000,
+      "t2": 2400010,
+      "t3": 2400012,
+      "t4": 2400022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-40",
+      "source": "wmole",
+      "at": 40,
+      "status": "reply",
+      "t1": 2400000,
+      "t2": 2400010,
+      "t3": 2400012,
+      "t4": 2400022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-44",
+      "source": "wreed",
+      "at": 44,
+      "status": "reply",
+      "t1": 2440000,
+      "t2": 2440010,
+      "t3": 2440012,
+      "t4": 2440022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-44",
+      "source": "wford",
+      "at": 44,
+      "status": "reply",
+      "t1": 2440000,
+      "t2": 2440010,
+      "t3": 2440012,
+      "t4": 2440022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-44",
+      "source": "wmole",
+      "at": 44,
+      "status": "reply",
+      "t1": 2440000,
+      "t2": 2440010,
+      "t3": 2440012,
+      "t4": 2440022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-48",
+      "source": "wreed",
+      "at": 48,
+      "status": "reply",
+      "t1": 2480000,
+      "t2": 2480010,
+      "t3": 2480012,
+      "t4": 2480022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-48",
+      "source": "wford",
+      "at": 48,
+      "status": "reply",
+      "t1": 2480000,
+      "t2": 2480010,
+      "t3": 2480012,
+      "t4": 2480022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-48",
+      "source": "wmole",
+      "at": 48,
+      "status": "reply",
+      "t1": 2480000,
+      "t2": 2480010,
+      "t3": 2480012,
+      "t4": 2480022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wreed-52",
+      "source": "wreed",
+      "at": 52,
+      "status": "reply",
+      "t1": 2520000,
+      "t2": 2520010,
+      "t3": 2520012,
+      "t4": 2520022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wford-52",
+      "source": "wford",
+      "at": 52,
+      "status": "reply",
+      "t1": 2520000,
+      "t2": 2520010,
+      "t3": 2520012,
+      "t4": 2520022,
+      "upstream_error": 1
+    },
+    {
+      "id": "wmole-52",
+      "source": "wmole",
+      "at": 52,
+      "status": "reply",
+      "t1": 2520000,
+      "t2": 2520010,
+      "t3": 2520012,
+      "t4": 2520022,
+      "upstream_error": 1
+    }
+  ]
+}

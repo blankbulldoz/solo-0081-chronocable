@@ -13,8 +13,9 @@
 
 - 录制内显式升序刻度独立求候选。连续 `acquire` 次取得共识后进入锁定，锁定态遇到新共识可刷新锚点，未超过时限的保持态也可直接恢复；锁定态的稀疏刻度之间没有隐式观测。缺乏共识会清空获取计数。旧锚点年龄严格小于 `hold` 可保持，按固定 `drift` 扩张误差界，否则失步。曾锁定但已失步的记录保留最后锚点作解释，重新锁定须走获取门槛。所有策略刻度值均按录制刻度计量，`drift` 的单位为微秒/刻度。
 - 策略对照使用同一录制和同一组刻度，逐点列出状态、候选区间和实际授时区间的变化。证据页能回看当轮窗口、候选见证和保持锚点。失锁段按回放观测点归并，端点只是观测刻度。结束时仍未恢复的段给出右删失标志。
+- 跨机房两侧对照接收两份录制，每侧各自提供原生回放刻度、策略、整数平移 `shift`（公共坐标 `c = 原生刻度 n + shift`）和原生闭区间已知缺口 `gaps`；两侧状态机仍只在原生刻度推进，公共检查刻度 `checks` 不进入任何一侧回放。对每个公共检查 `c`，先映射 `p = c - shift`，按缺口把原生域切成采集段，只取 `p` 所在段内 `at <= p` 的最近回放帧作为引用，年龄为 `p - ref.at`（等于 `c - (ref.at + shift)`）。`p` 越界记 `outside_domain`；`p` 落在缺口闭区间记 `in_gap`；同段无已发生帧而最近帧在缺口另一侧记 `crosses_gap`；同段引用年龄 `> max_age` 记 `too_old`；同段此前无帧记 `no_reference`。任一侧不可比则该行不可比。可比行并列两侧状态、生效区间及端点差值、引用原生刻度、公共位置与年龄；输出首个分歧检查 `first_divergence`（含两侧引用帧）、连续分歧区间与连续不可比区间。对齐是只读展示层，相同侧输入在任意 `checks` 下产生相同回放内容地址。
 - 规范化录制及重放输入使用 JSON 的 SHA-256 内容地址，重放结论存储在本机 SQLite。复核件包含录制、策略、刻度、结论和摘要。导入时校验格式及摘要，完整独立重放再原子保存两项。CSV 明细按刻度保留授时区间、候选票数、锚点年龄和指纹。空界留空，零偏移用数值 0。
 
 ## 职责与接口
 
-`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。
+`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图（`compare.py` 同时承载同录制策略对照与两录制跨轴借帧对齐）；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP；`web/workbench.js` 编排，`web/strip.js` 渲染单录制对照，`web/cross.js` 渲染两侧对照表格与公共轴图。README 列出运行及生产流程验证（含 `tools.observe twoside`）。自动化测试套件延后。

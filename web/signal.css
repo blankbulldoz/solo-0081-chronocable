@@ -24,3 +24,64 @@ th { background: #eff5f9; color: #2f4c62; }
 .token-button { border: 0; background: none; color: #155780; text-decoration: underline; padding: .1rem .16rem; font: inherit; }
 .exchange { padding: .8rem; margin-top: .75rem; background: #eff5f9; border-radius: 4px; overflow-wrap: anywhere; }
 .exchange p { margin: .25rem 0; font-size: .83rem; }
+
+/* 两侧录制对照 */
+.cross-pane { margin-top: .15rem; }
+.cross-hint { margin: .55rem 0 0; max-width: 62rem; }
+.cross-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: .9rem 0; }
+.cross-side { border: 1px solid var(--line); border-radius: 7px; padding: .8rem .9rem; background: #f7fafd; min-width: 0; }
+.cross-side h3 { margin: 0 0 .55rem; color: var(--deep); }
+.cross-capture-field { margin-bottom: .1rem; }
+.cross-policy { margin: .5rem 0 .7rem; }
+.cross-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+.cross-global { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(9rem, .7fr) auto; gap: .6rem; align-items: end; }
+.cross-actions { display: flex; gap: .5rem; }
+.cross-actions .primary { width: auto; white-space: nowrap; }
+.cross-summary-line { font-size: .85rem; font-weight: 600; color: #2f4c62; margin: .4rem 0; }
+.first-divergence { border-left: 4px solid #b3261e; background: #fdf6f5; border-radius: 0 6px 6px 0; padding: .65rem .9rem; margin: .7rem 0; }
+.first-divergence h3 { color: #8c1d18; }
+.first-divergence p { margin: .4rem 0 0; }
+.first-refs { display: grid; gap: .35rem; margin: .5rem 0 .2rem; }
+.first-ref { display: flex; flex-wrap: wrap; gap: .35rem .5rem; align-items: center; font-size: .8rem; }
+.first-ref-name { font-weight: 700; color: #314e63; }
+.incomparable-card { border-left: 4px solid #c08a2e; background: #fdf8ef; border-radius: 0 6px 6px 0; padding: .65rem .9rem; margin: .7rem 0; }
+.incomparable-card h3 { color: #7c5310; }
+.inc-ranges { display: grid; gap: .2rem; margin-top: .35rem; }
+.inc-range-item { font-size: .8rem; padding: .18rem 0; }
+.inc-reason-text { color: #8a5a12; }
+.state-badge { display: inline-block; padding: .04rem .45rem; border-radius: 999px; font-size: .72rem; font-weight: 700; white-space: nowrap; background: #eef3f7; }
+.state-badge.locked { background: #dcf1ec; }
+.state-badge.holding { background: #f6ead2; }
+.state-badge.unavailable { background: #e6edf3; }
+.verdict { display: inline-block; padding: .04rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 700; margin: 0 .2rem .2rem 0; white-space: nowrap; }
+.verdict-diverge { background: #f7dedb; color: #9a2728; }
+.verdict-ok { background: #dcf1ec; color: #0a675d; }
+.verdict-inc { background: #f6e3c8; color: #8a5a12; }
+.verdict-badges { display: flex; flex-wrap: wrap; }
+.cross-axis-figure { margin: .8rem 0; }
+.cross-axis { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fbfdff; }
+.axis-lane-label { font-size: 12px; font-weight: 700; fill: #314e63; }
+.axis-tick { font-size: 9px; fill: #4e6477; }
+.axis-gap-label { font-size: 9px; font-weight: 700; fill: #7a2e28; }
+.axis-first { font-size: 11px; font-weight: 700; fill: #b3261e; }
+.axis-caption { margin: .35rem 0 0; font-size: .75rem; }
+.cross-table-wrap { max-height: 34rem; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+.cross-table { min-width: 880px; }
+.cross-table th { position: sticky; top: 0; z-index: 1; }
+.cross-table td { font-size: .76rem; }
+.cross-check-cell { white-space: nowrap; }
+.cross-check-cell strong { display: block; font-size: .9rem; color: var(--deep); }
+.cross-ref-cell { min-width: 168px; }
+.ref-stack { display: grid; gap: .18rem; align-content: start; }
+.ref-stack .stamp { font-size: .72rem; }
+.ref-tick { justify-self: start; }
+.ref-incomparable .inc-badge { display: inline-block; padding: .04rem .45rem; border-radius: 999px; font-size: .72rem; font-weight: 700; background: #f6e3c8; color: #8a5a12; width: fit-content; }
+.cross-row-diverged td { background: #fdf4f3; }
+.cross-row-inc td { background: #fdf8ef; }
+.cross-row-ok:hover td, .cross-row-diverged:hover td, .cross-row-inc:hover td { filter: brightness(.985); }
+@media (max-width: 900px) {
+  .cross-form { grid-template-columns: 1fr; }
+  .cross-global { grid-template-columns: 1fr; }
+  .cross-field-row { grid-template-columns: 1fr; }
+  .cross-actions { flex-wrap: wrap; }
+}
