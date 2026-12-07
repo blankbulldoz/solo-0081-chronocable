@@ -24,3 +24,20 @@ th { background: #eff5f9; color: #2f4c62; }
 .token-button { border: 0; background: none; color: #155780; text-decoration: underline; padding: .1rem .16rem; font: inherit; }
 .exchange { padding: .8rem; margin-top: .75rem; background: #eff5f9; border-radius: 4px; overflow-wrap: anywhere; }
 .exchange p { margin: .25rem 0; font-size: .83rem; }
+.tr-intro { margin: .45rem 0 .8rem; }
+.trajectory-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: .6rem; align-items: end; }
+.trajectory-actions { display: flex; gap: .45rem; flex-wrap: wrap; }
+.trajectory-actions .primary { width: auto; }
+.tr-check { display: flex; gap: .6rem; align-items: end; margin-top: .8rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.tr-check label { flex: 1; }
+.tr-banner { display: grid; gap: .15rem; padding: .7rem .9rem; border-radius: 6px; margin: .5rem 0 .8rem; border-left: 4px solid; font-size: .85rem; }
+.tr-banner strong { font-size: .92rem; }
+.tr-banner.ok { background: #e7f4f0; border-color: #0a675d; color: #0c4a43; }
+.tr-banner.blocked { background: #fbeaea; border-color: #9a2728; color: #7c1f20; }
+.tr-breakpoint { background: #fdf3e7; border: 1px solid #e3c79b; border-radius: 6px; padding: .6rem .85rem; margin-bottom: .8rem; font-size: .8rem; color: #5d4215; }
+.tr-breakpoint p { margin: .25rem 0; }
+.trajectory .table-wrap { margin: .55rem 0 .9rem; }
+@media (max-width: 760px) {
+  .trajectory-form { grid-template-columns: 1fr; }
+  .tr-check { flex-direction: column; align-items: stretch; }
+}

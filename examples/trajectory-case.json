@@ -1,0 +1,19 @@
+{
+  "handover_at": 0,
+  "applied_us": 0,
+  "max_step_us": 1,
+  "frames": [
+    {
+      "at": 1,
+      "state": "locked",
+      "frame_kind": "example_frame",
+      "interval_us": [0, 2]
+    },
+    {
+      "at": 2,
+      "state": "locked",
+      "frame_kind": "example_frame",
+      "interval_us": [3, 4]
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-from . import bundle, captures, evidence, gaps, reports, runs
+from . import bundle, captures, evidence, gaps, reports, runs, trajectory
 from .canonical import fingerprint
 from .compare import compare
 from .filtering import source_view
@@ -7,7 +7,7 @@ from .policy import policy
 from .quorum import decide
 from .recording import recording
 from .timeline import ticks
-from .values import integer
+from .values import InputError, integer
 
 
 class Service:
@@ -85,3 +85,36 @@ class Service:
 
     def report(self, key):
         return reports.timeline_csv(self.run(key))
+
+    def trajectory(self, raw):
+        """导出慢调下游可执行的偏移校正轨迹。
+
+        带 ``run`` 时从已封存回放的授时帧与原锚点谱系构造；否则按请求中
+        显式给出的帧区间直接计算（题目三刻度反例走这条路径）。
+        """
+        if not isinstance(raw, dict):
+            raise InputError('轨迹请求需为 JSON 对象')
+        if raw.get('run') is not None:
+            run = self.run(raw['run'])
+            return trajectory.plan_from_run(
+                run, raw.get('handover_at'),
+                applied_x2=raw.get('applied_x2'), applied_us=raw.get('applied_us'),
+                max_step_x2=raw.get('max_step_x2'), max_step_us=raw.get('max_step_us'))
+        return trajectory.request_to_plan(raw)
+
+    def trajectory_verify(self, raw):
+        """对已导出轨迹核对调用方指定的任意中间刻度。"""
+        if not isinstance(raw, dict) or not isinstance(raw.get('plan'), dict):
+            raise InputError('核对请求需包含导出的 plan 对象')
+        plan = raw['plan']
+        if plan.get('schema') != trajectory.SCHEMA:
+            raise InputError('plan 不是 chronocable 校正轨迹导出件')
+        requested = raw.get('ticks', [])
+        if not isinstance(requested, list) or len(requested) > 10000:
+            raise InputError('ticks 需为至多 10000 个整数刻度的数组')
+        try:
+            verification = trajectory.verify_plan(plan)
+            ticks = trajectory.check_ticks(plan, requested)
+        except (KeyError, TypeError, IndexError) as exc:
+            raise InputError(f'plan 结构不完整，无法复算：{exc}') from exc
+        return {'verification': verification, 'ticks': ticks}

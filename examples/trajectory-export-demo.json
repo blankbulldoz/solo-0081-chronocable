@@ -1,0 +1,296 @@
+{
+  "breakpoint": {
+    "chain_node_index": 2,
+    "frame": {
+      "anchor_exchanges": [],
+      "anchor_sources": [],
+      "anchor_tick": null,
+      "candidate_status": null,
+      "effective": true,
+      "frame_kind": "example_frame",
+      "interval_us": [
+        3.0,
+        4.0
+      ],
+      "interval_x2": [
+        6,
+        8
+      ],
+      "role": "breakpoint_frame",
+      "state": "locked",
+      "tick": 2,
+      "votes": null
+    },
+    "gap_ticks": 1,
+    "message": "刻度 2 的授时区间 [3.0, 4.0] μs 在速率上限内不可达",
+    "pairwise_adjacent": {
+      "bridge": {
+        "from_us": 2.0,
+        "from_x2": 4,
+        "step_x2": 2,
+        "to_us": 3.0,
+        "to_x2": 6,
+        "within_budget_x2": 2
+      },
+      "chain_from_fixed_start_required": true,
+      "current_interval_x2": [
+        6,
+        8
+      ],
+      "gap_ticks": 1,
+      "minimum_distance_x2": 2,
+      "pairwise_connectable": true,
+      "previous_interval_x2": [
+        0,
+        4
+      ],
+      "rate_budget_x2": 2
+    },
+    "previous_reachable_us": [
+      0.0,
+      1.0
+    ],
+    "previous_reachable_x2": [
+      0,
+      2
+    ],
+    "rate_budget_x2": 2,
+    "reachable_window_us": [
+      -1.0,
+      2.0
+    ],
+    "reachable_window_x2": [
+      -2,
+      4
+    ],
+    "reason": "no_reachable_correction",
+    "tick": 2
+  },
+  "first_unreachable_tick": 2,
+  "frames_used": [
+    {
+      "anchor_exchanges": [],
+      "anchor_sources": [],
+      "anchor_tick": null,
+      "candidate_status": null,
+      "effective": true,
+      "frame_kind": "example_frame",
+      "interval_us": [
+        0.0,
+        2.0
+      ],
+      "interval_x2": [
+        0,
+        4
+      ],
+      "role": "constraint",
+      "state": "locked",
+      "tick": 1,
+      "votes": null
+    },
+    {
+      "anchor_exchanges": [],
+      "anchor_sources": [],
+      "anchor_tick": null,
+      "candidate_status": null,
+      "effective": true,
+      "frame_kind": "example_frame",
+      "interval_us": [
+        3.0,
+        4.0
+      ],
+      "interval_x2": [
+        6,
+        8
+      ],
+      "role": "breakpoint_frame",
+      "state": "locked",
+      "tick": 2,
+      "votes": null
+    }
+  ],
+  "input": {
+    "applied_us": 0.0,
+    "applied_x2": 0,
+    "grid": "x2 integer = 0.5 us",
+    "handover_at": 0,
+    "max_step_us_per_tick": 1.0,
+    "max_step_x2_per_tick": 2
+  },
+  "schema": "chronocable/correction-trajectory/1",
+  "segment": {
+    "blocking_frame_tick": 2,
+    "constraint_frame_ticks": [
+      1
+    ],
+    "covered_frame_ticks": [
+      1
+    ],
+    "end_reason": "reachability_break",
+    "handover_tick": 0,
+    "last_planned_tick": 1
+  },
+  "status": "blocked",
+  "trajectory": {
+    "evaluation_rule": {
+      "description": "路点校正均为 0.5 μs 网格整数 x2；相邻路点 (ta,ca)-(tb,cb) 之间按整数刻度把 Δ=cb-ca 均衡拆成 d=tb-ta 个整数步，余数步（较大的一步）排在前面，每步绝对值不超过 max_step_x2；Δ=0 时全程保持。任意整数中间刻度 t 的校正 等于累计步值，可用 trajectory.value_at / check_ticks 复算。",
+      "id": "balanced_quantized_ramp_v1",
+      "rate_check": "每段最大单步为 ceil(|Δ|/d) 个 x2 单位，其半微秒值即该段任一整数刻度上的最大速率。"
+    },
+    "legs": [
+      {
+        "balanced_steps_x2": [
+          0
+        ],
+        "budget_x2": 2,
+        "delta_us": 0.0,
+        "delta_x2": 0,
+        "from_correction_x2": 0,
+        "from_tick": 0,
+        "gap_ticks": 1,
+        "max_step_x2_per_tick": 2,
+        "mean_rate_us_per_tick": 0.0,
+        "peak_dense_step_x2": 0,
+        "peak_rate_us_per_tick": 0.0,
+        "rate_bound_us_per_tick": 1.0,
+        "rate_ok": true,
+        "rule": "hold",
+        "step_alloc": {
+          "larger_steps_first": true,
+          "quotient_x2": 0,
+          "remainder_steps": 0
+        },
+        "to_correction_x2": 0,
+        "to_tick": 1,
+        "total_step_x2": 0
+      }
+    ],
+    "points": [
+      {
+        "correction_us": 0.0,
+        "correction_x2": 0,
+        "delta_x2": 0,
+        "interval_us": null,
+        "interval_x2": null,
+        "is_handover": true,
+        "leg_rule": "origin",
+        "peak_rate_us_per_tick": 0.0,
+        "rate_us_per_tick": 0.0,
+        "reachable_us": [
+          0.0,
+          0.0
+        ],
+        "reachable_x2": [
+          0,
+          0
+        ],
+        "step_x2": 0,
+        "tick": 0,
+        "within_frame": true
+      },
+      {
+        "correction_us": 0.0,
+        "correction_x2": 0,
+        "delta_x2": 0,
+        "interval_us": [
+          0.0,
+          2.0
+        ],
+        "interval_x2": [
+          0,
+          4
+        ],
+        "is_handover": false,
+        "leg_rule": "hold",
+        "peak_rate_us_per_tick": 0.0,
+        "rate_us_per_tick": 0.0,
+        "reachable_us": [
+          0.0,
+          1.0
+        ],
+        "reachable_x2": [
+          0,
+          2
+        ],
+        "step_x2": 0,
+        "tick": 1,
+        "within_frame": true
+      }
+    ],
+    "precision_us": 0.5,
+    "segments": [
+      {
+        "boundary_at_junction": 0,
+        "direction": 0,
+        "from_correction_us": 0.0,
+        "from_correction_x2": 0,
+        "from_tick": 0,
+        "gap_ticks": 1,
+        "id": 1,
+        "junction_tick": 1,
+        "kind": "hold",
+        "legs": [
+          {
+            "delta_x2": 0,
+            "from_tick": 0,
+            "peak_dense_step_x2": 0,
+            "rate_ok": true,
+            "to_tick": 1
+          }
+        ],
+        "max_peak_step_x2": 0,
+        "max_rate_us_per_tick": 0.0,
+        "rule": "hold",
+        "to_correction_us": 0.0,
+        "to_correction_x2": 0,
+        "to_tick": 1,
+        "total_step_x2": 0
+      }
+    ]
+  },
+  "verification": {
+    "checks": [
+      {
+        "check": "start_continuity",
+        "detail": "首路点等于接手刻度上的已应用校正量",
+        "ok": true
+      },
+      {
+        "check": "half_microsecond_grid",
+        "detail": "所有校正值均为 x2 整数（0.5 μs 网格）",
+        "ok": true
+      },
+      {
+        "check": "closed_interval_containment",
+        "detail": "每个有生效区间的路点都在当刻闭区间内",
+        "ok": true
+      },
+      {
+        "check": "rate_limit_all_moments",
+        "detail": "每条路段的均衡稠密步峰值与端点总改变量均不超过速率上限",
+        "ok": true
+      },
+      {
+        "check": "dense_intermediate_verifiable",
+        "detail": "可通过 value_at/check_ticks 复算任意整数刻度；最大稠密单步 0 x2 = 0.0 μs/刻",
+        "ok": true
+      },
+      {
+        "check": "breakpoint_distinguished",
+        "detail": "首个无可达校正刻度：2",
+        "ok": true
+      },
+      {
+        "check": "prefix_before_breakpoint",
+        "detail": "可执行轨迹止于刻度 1",
+        "ok": true
+      }
+    ],
+    "frame_count_used": 2,
+    "leg_count": 1,
+    "max_dense_step_x2": 0,
+    "ok": true,
+    "point_count": 2,
+    "rate_bound_x2_per_tick": 2
+  }
+}

@@ -117,6 +117,56 @@ def observe(workflow, root, base):
         rows = list(csv.DictReader(io.StringIO(report)))
         assert len(rows) == len(TICKS) and rows[0]['lower_x2'] == '' and rows[-1]['replay'] == run['id']
         return '零偏移输出数值 0，无授时界保留空值，并携带回放指纹'
+    if workflow == 'trajectory':
+        # 题目指定的三相邻刻度反例：逐对可接、整链不可接。
+        demo_request = {
+            'handover_at': 0, 'applied_us': 0, 'max_step_us': 1,
+            'frames': [{'at': 1, 'interval_us': [0, 2]},
+                       {'at': 2, 'interval_us': [3, 4]}],
+        }
+        demo = request(base, 'trajectory', body=demo_request)
+        assert demo['schema'] == 'chronocable/correction-trajectory/1'
+        assert demo['status'] == 'blocked'
+        assert demo['first_unreachable_tick'] == 2
+        assert [p['tick'] for p in demo['trajectory']['points']] == [0, 1]
+        assert [p['correction_x2'] for p in demo['trajectory']['points']] == [0, 0]
+        bp = demo['breakpoint']
+        assert bp['pairwise_adjacent']['pairwise_connectable'] is True
+        assert bp['pairwise_adjacent']['bridge'] == {
+            'from_x2': 4, 'to_x2': 6, 'from_us': 2.0, 'to_us': 3.0,
+            'step_x2': 2, 'within_budget_x2': 2}
+        assert bp['reachable_window_x2'] == [-2, 4]
+        assert demo['verification']['ok'] is True
+        checked = request(base, 'trajectory/verify', body={'plan': demo, 'ticks': [0, 1]})
+        assert [row['correction_x2'] for row in checked['ticks']] == [0, 0]
+        assert all(row['rate_ok'] for row in checked['ticks'])
+        assert checked['verification']['ok'] is True
+        # 断点刻度 2 不在可执行轨迹覆盖内，核对接口须明确拒绝而非伪造取值。
+        request(base, 'trajectory/verify', body={'plan': demo, 'ticks': [2]}, expected=400)
+        # 可解且需要预判移动的链：刻度 1 必须走到 5 μs 才能在刻度 2 命中 10 μs。
+        planned = request(base, 'trajectory', body={
+            'handover_at': 0, 'applied_us': 0, 'max_step_us': 5,
+            'frames': [{'at': 1, 'interval_us': [0, 10]},
+                       {'at': 2, 'interval_us': [10, 10]}]})
+        assert planned['status'] == 'executable'
+        assert [p['correction_us'] for p in planned['trajectory']['points']] == [0.0, 5.0, 10.0]
+        # 真实回放接手：刻度 13 为保持帧，区间来自刻度 8 原锚点。
+        handover = request(base, 'trajectory', body={
+            'run': run['id'], 'handover_at': 13,
+            'applied_us': 0, 'max_step_us': 1})
+        assert handover['status'] == 'executable'
+        assert [p['tick'] for p in handover['trajectory']['points']] == [13, 17]
+        assert [p['correction_x2'] for p in handover['trajectory']['points']] == [0, 0]
+        hold_frame = handover['frames_used'][0]
+        assert hold_frame['tick'] == 13 and hold_frame['frame_kind'] == 'hold_anchor'
+        assert hold_frame['anchor_tick'] == 8
+        assert hold_frame['anchor_sources'] == ['ford', 'mole', 'reed']
+        assert handover['segment']['terminator']['tick'] == 23
+        assert handover['segment']['end_reason'] == 'loss_of_sync'
+        # 接手刻度本身无生效区间时拒绝并给出 400。
+        request(base, 'trajectory', body={'run': run['id'], 'handover_at': 23,
+                                         'applied_us': 0, 'max_step_us': 1}, expected=400)
+        return '三刻度反例定位刻度 2 断点；导出断点前轨迹、授时帧谱系与任意刻度速率核对；失步段自动结束'
     frozen = request(base, 'bundle', run_args)
     if workflow == 'seal':
         assert frozen['digest'] == digest({k: v for k, v in frozen.items() if k != 'digest'})

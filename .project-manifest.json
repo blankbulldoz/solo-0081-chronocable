@@ -80,10 +80,11 @@
     {
       "id": "handoff",
       "name": "handoff",
-      "responsibility": "封存、独立复算并导出刻度明细",
+      "responsibility": "封存、独立复算并导出刻度明细与慢调校正轨迹",
       "paths": [
         "chronocable/bundle.py",
-        "chronocable/reports.py"
+        "chronocable/reports.py",
+        "chronocable/trajectory.py"
       ]
     },
     {
@@ -295,6 +296,24 @@
       "steps": [
         "从 GET /api/report 处理公开请求",
         "按刻度导出状态、来源、区间及证据年龄"
+      ]
+    },
+    {
+      "id": "trajectory-export",
+      "name": "导出慢调下游可执行偏移校正轨迹",
+      "entry": "POST /api/trajectory",
+      "success": "从接手起值连续衔接，按速率上限与逐帧闭区间生成轨迹，并区分首个无可达刻度、授时帧谱系与断点前轨迹",
+      "failure": "定位首个无可达校正刻度并保留断点前可执行前缀；接手刻无生效区间或参数不满足半微秒合同返回 400",
+      "verification": "python3 -m tools.observe trajectory",
+      "module_ids": [
+        "handoff",
+        "clock",
+        "api"
+      ],
+      "steps": [
+        "从 POST /api/trajectory 接收回放 id 加接手参数或显式帧请求",
+        "用半微秒整数单位做前向可达传播与后向可行集选路",
+        "导出路点、段交界、取值规则与任意刻度速率核对"
       ]
     }
   ],

@@ -44,6 +44,27 @@
           <section id="exchange" class="exchange" hidden aria-label="交换原始证据"></section>
         </section>
         <section id="comparison" class="pane" hidden aria-label="策略差异"></section>
+        <section class="pane trajectory" id="trajectory-panel" aria-labelledby="trajectory-heading">
+          <div class="section-heading"><h2 id="trajectory-heading">慢调移交 · 偏移校正轨迹</h2><div class="legend"><span class="locked">可执行段</span><span class="unavailable">首个断点</span></div></div>
+          <p class="muted tr-intro">供只允许慢调的下游接手回放授时结果：从接手刻已应用的校正量连续衔接，每个有生效区间的回放点满足当刻闭区间，全程受每刻速率上限约束并保留 0.5 μs 精度；失步后本段结束，再次移交需重新给起值。</p>
+          <form id="trajectory-form" class="trajectory-form">
+            <label>接手刻度<input id="tr-at" name="handover_at" type="number" step="1" min="0" value="13" required></label>
+            <label>已应用校正（μs）<input id="tr-applied" name="applied_us" type="number" step="0.5" value="0" required></label>
+            <label>每刻最大改变（μs）<input id="tr-rate" name="max_step_us" type="number" step="0.5" min="0" value="1" required></label>
+            <div class="trajectory-actions">
+              <button type="submit" class="primary">从当前回放导出</button>
+              <button type="button" id="tr-demo">载入三刻度反例</button>
+              <button type="button" id="tr-download" disabled>下载 JSON</button>
+            </div>
+          </form>
+          <p id="trajectory-notice" class="notice" role="status" aria-live="polite"></p>
+          <div id="trajectory-result"></div>
+          <form id="tr-check-form" class="tr-check" hidden>
+            <label>核对任意中间刻度（逗号分隔）<input id="tr-check-ticks" type="text" inputmode="numeric"></label>
+            <button type="submit">复算校正与速率</button>
+          </form>
+          <div id="tr-check-result"></div>
+        </section>
       </div>
     </div>
   </main>

@@ -75,6 +75,10 @@ def post(service, path, raw):
     if path == '/api/compare':
         body = fields(raw, 'capture ticks left right', '对照输入')
         return json_reply(service.compare(body['capture'], body['ticks'], body['left'], body['right']))
+    if path == '/api/trajectory':
+        return json_reply(service.trajectory(raw))
+    if path == '/api/trajectory/verify':
+        return json_reply(service.trajectory_verify(raw))
     if path == '/api/verify':
         return json_reply(service.restore(raw))
     raise Missing('接口不存在')

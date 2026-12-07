@@ -3,6 +3,7 @@ import {node} from './format.js';
 import {renderExchange, renderProof} from './proof.js';
 import * as settings from './settings.js';
 import {renderComparison, renderGaps, renderStrip} from './strip.js';
+import {initTrajectory, prefillTrajectory} from './trajectory.js';
 
 const byId = id => document.getElementById(id);
 const mainPolicy = byId('policy');
@@ -74,6 +75,7 @@ async function showRun(result) {
   run = result;
   renderGaps(byId('gaps'), spans);
   reportLinks(run.id);
+  prefillTrajectory(run);
   const first = run.frames.find(frame => frame.state === 'locked') || run.frames[0];
   await select(first.at);
 }
@@ -163,6 +165,8 @@ byId('verify-file').addEventListener('change', event => action(async () => {
   await showRun(restored);
   status('复核件的摘要与独立重放一致。');
 }));
+
+initTrajectory(() => run);
 
 action(async () => {
   const defaults = await api('defaults');
