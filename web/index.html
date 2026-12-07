@@ -27,6 +27,11 @@
           <label class="tick-field">观测刻度<input name="ticks" id="ticks" value="1, 4, 8, 13, 17, 23, 25, 29, 34, 40, 45" required></label>
           <button type="submit" class="primary">计算回放</button>
           <details><summary>对照另一套策略</summary><div id="alternate" class="policy"></div><button id="compare" type="button">计算对照</button></details>
+          <details><summary>路径标定对照</summary>
+            <p class="muted">按链路给出单向时延标定：有效期 [from, until) 左闭右开，作用于交换收集刻度；forward / reverse 为正向、反向时延闭区间（μs）。</p>
+            <textarea id="calibrations" rows="7" spellcheck="false" placeholder='[{"id":"east-a","link":"east","from":0,"until":10,"forward":[3,6],"reverse":[3,6]}]'></textarea>
+            <div class="calibration-actions"><button id="calibration-sample" type="button">填入示例标定</button><button id="calibrate" type="button">计算标定对照</button></div>
+          </details>
         </form>
         <section class="pane handoff"><h2>复核交接</h2><div class="handoff-actions"><a id="bundle" aria-disabled="true">封存复核件</a><a id="report" aria-disabled="true">导出刻度 CSV</a><label class="upload">复算外来复核件<input type="file" id="verify-file" accept=".json,application/json"></label></div></section>
       </aside>

@@ -16,8 +16,15 @@ class Witness:
 
 
 def selected_witnesses(views):
-    return [
-        Witness(view['peer']['id'], view['peer']['upstream'], view['chosen']['id'],
-                Interval(*view['chosen']['interval_x2']))
-        for view in views if view['chosen'] is not None
-    ]
+    witnesses = []
+    for view in views:
+        chosen = view['chosen']
+        if chosen is None:
+            continue
+        info = chosen.get('calibration')
+        if info is not None and info['status'] == 'conflict':
+            # 冲突样本不贡献该刻的票，也不改选同来源次优样本。
+            continue
+        witnesses.append(Witness(view['peer']['id'], view['peer']['upstream'], chosen['id'],
+                                 Interval(*chosen['interval_x2'])))
+    return witnesses

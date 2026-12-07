@@ -13,8 +13,9 @@
 
 - 录制内显式升序刻度独立求候选。连续 `acquire` 次取得共识后进入锁定，锁定态遇到新共识可刷新锚点，未超过时限的保持态也可直接恢复；锁定态的稀疏刻度之间没有隐式观测。缺乏共识会清空获取计数。旧锚点年龄严格小于 `hold` 可保持，按固定 `drift` 扩张误差界，否则失步。曾锁定但已失步的记录保留最后锚点作解释，重新锁定须走获取门槛。所有策略刻度值均按录制刻度计量，`drift` 的单位为微秒/刻度。
 - 策略对照使用同一录制和同一组刻度，逐点列出状态、候选区间和实际授时区间的变化。证据页能回看当轮窗口、候选见证和保持锚点。失锁段按回放观测点归并，端点只是观测刻度。结束时仍未恢复的段给出右删失标志。
+- 可选的路径标定按链路和交换收集刻度生效，有效期左闭右开。每份标定给出正向和反向单向时延闭区间，分别约束正向观测差 `t2-t1` 和反向观测差 `t4-t3`；四时间戳正反两边都必须有可行解，可行交集仍按上游误差扩界。先按原录制和原窗口规则选代表样本再应用标定；无有效标定的交换沿用现有界。多份有效标定的硬约束矛盾时，冲突样本当刻不投票、也不改选同来源次优样本，证据指明冲突的标定与交换。标定对照用同一录制比较前后回放，可追到改变共识和生效锚点的收紧或冲突。
 - 规范化录制及重放输入使用 JSON 的 SHA-256 内容地址，重放结论存储在本机 SQLite。复核件包含录制、策略、刻度、结论和摘要。导入时校验格式及摘要，完整独立重放再原子保存两项。CSV 明细按刻度保留授时区间、候选票数、锚点年龄和指纹。空界留空，零偏移用数值 0。
 
 ## 职责与接口
 
-`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。
+`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals / calibration` 负责时间戳计算、窗口证据与路径标定；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。

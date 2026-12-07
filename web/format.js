@@ -6,6 +6,7 @@ export const reasonLabel = {
   negative_delay: '负往返延时', stale: '已过期', consensus: '形成共识',
   insufficient: '独立域票数不足', ambiguous: '峰值区间分歧',
 };
+export const calibrationLabel = {calibrated: '已标定', conflict: '标定冲突'};
 export const stateClass = state => ['locked', 'holding'].includes(state) ? state : 'unavailable';
 export const micros = x2 => x2 === null ? '—' : `${x2 / 2}`;
 export function range(value) {

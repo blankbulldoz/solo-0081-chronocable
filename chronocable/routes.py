@@ -70,8 +70,16 @@ def post(service, path, raw):
     if path == '/api/captures':
         return json_reply(service.ingest(raw))
     if path == '/api/replay':
-        body = fields(raw, 'capture ticks policy', '回放输入')
-        return json_reply(service.replay(body['capture'], body['ticks'], body['policy']))
+        keys = 'capture ticks policy'
+        if isinstance(raw, dict) and 'calibrations' in raw:
+            keys += ' calibrations'
+        body = fields(raw, keys, '回放输入')
+        return json_reply(service.replay(body['capture'], body['ticks'], body['policy'],
+                                         body.get('calibrations')))
+    if path == '/api/calibrate':
+        body = fields(raw, 'capture ticks policy calibrations', '标定对照输入')
+        return json_reply(service.calibrate(body['capture'], body['ticks'], body['policy'],
+                                            body['calibrations']))
     if path == '/api/compare':
         body = fields(raw, 'capture ticks left right', '对照输入')
         return json_reply(service.compare(body['capture'], body['ticks'], body['left'], body['right']))

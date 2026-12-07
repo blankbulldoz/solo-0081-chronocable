@@ -18,6 +18,11 @@ class Interval:
     def intersects(self, other):
         return self.low <= other.high and other.low <= self.high
 
+    def intersection(self, other):
+        if not self.intersects(other):
+            return None
+        return Interval(max(self.low, other.low), min(self.high, other.high))
+
     def pair(self):
         return [self.low, self.high]
 

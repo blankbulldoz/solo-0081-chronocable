@@ -1,4 +1,5 @@
 from . import bundle, captures, evidence, gaps, reports, runs
+from .calibration import calibrations
 from .canonical import fingerprint
 from .compare import compare
 from .filtering import source_view
@@ -43,12 +44,34 @@ class Service:
         at = integer(at, 0, capture['horizon'], '观测刻度')
         return RecordingIndex(capture), at, policy(raw_policy)
 
-    def replay(self, key, raw_ticks, raw_policy):
+    @staticmethod
+    def _calibrations(capture, raw):
+        if raw is None:
+            return None
+        links = {peer['link'] for peer in capture['peers']}
+        return calibrations(raw, links, capture['horizon'])
+
+    def replay(self, key, raw_ticks, raw_policy, raw_calibrations=None):
         capture = self.capture(key)
-        result = runs.assemble(key, RecordingIndex(capture), ticks(raw_ticks, capture['horizon']), policy(raw_policy))
+        result = runs.assemble(key, RecordingIndex(capture), ticks(raw_ticks, capture['horizon']),
+                               policy(raw_policy), self._calibrations(capture, raw_calibrations))
         with self.store.connect() as db:
             runs.save_run(db, result)
         return result
+
+    def calibrate(self, key, raw_ticks, raw_policy, raw_calibrations):
+        capture = self.capture(key)
+        index = RecordingIndex(capture)
+        timeline = ticks(raw_ticks, capture['horizon'])
+        parsed = policy(raw_policy)
+        plain = runs.assemble(key, index, timeline, parsed)
+        calibrated = runs.assemble(key, index, timeline, parsed,
+                                   self._calibrations(capture, raw_calibrations))
+        with self.store.connect() as db:
+            runs.save_run(db, plain)
+            runs.save_run(db, calibrated)
+        return {'plain': plain['id'], 'calibrated': calibrated['id'],
+                'frames': compare(plain['frames'], calibrated['frames'])}
 
     def compare(self, key, raw_ticks, left_policy, right_policy):
         capture = self.capture(key)

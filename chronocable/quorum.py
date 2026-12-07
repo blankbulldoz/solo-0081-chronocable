@@ -1,3 +1,4 @@
+from .calibration import summarize
 from .filtering import source_view
 from .intervals import Interval, components
 from .witnesses import selected_witnesses
@@ -18,8 +19,8 @@ def peak_intervals(witnesses):
     return peak, components(cell for cell, votes in scored if votes == peak)
 
 
-def decide(index, at, policy):
-    views = [source_view(index, peer, at, policy) for peer in index.peers]
+def decide(index, at, policy, calibrations=None):
+    views = [source_view(index, peer, at, policy, calibrations) for peer in index.peers]
     witnesses = selected_witnesses(views)
     peak, regions = peak_intervals(witnesses)
     interval = None
@@ -32,6 +33,9 @@ def decide(index, at, policy):
         status = 'consensus'
         interval = regions[0].pair()
         contributing = [w.record() for w in witnesses if w.interval.intersects(regions[0])]
-    return {'status': status, 'votes': peak, 'peaks_x2': [piece.pair() for piece in regions],
-            'interval_x2': interval, 'witnesses': [w.record() for w in witnesses],
-            'contributors': contributing}
+    result = {'status': status, 'votes': peak, 'peaks_x2': [piece.pair() for piece in regions],
+              'interval_x2': interval, 'witnesses': [w.record() for w in witnesses],
+              'contributors': contributing}
+    if calibrations is not None:
+        result['calibration'] = summarize(views)
+    return result

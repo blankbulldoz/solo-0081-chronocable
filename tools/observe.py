@@ -89,6 +89,68 @@ def observe(workflow, root, base):
         assert edge['at'] == 13 and edge['left']['state'] == 'holding' and edge['right']['state'] == 'unsynchronized'
         assert not edge['candidate_changed'] and edge['output_changed']
         return '固定输入下候选一致，保持策略造成刻度 13 的授时差异'
+    if workflow == 'calibrate':
+        east = {'id': 'east-a', 'link': 'east', 'from': 0, 'until': 10, 'forward': [3, 6], 'reverse': [3, 6]}
+        body = {'capture': capture, 'ticks': TICKS, 'policy': policy}
+        # 收紧：标定后共识与生效锚点收窄，有效期外沿用现有界
+        result = request(base, 'calibrate', body={**body, 'calibrations': [east]})
+        frames = {row['at']: row for row in result['frames']}
+        assert frames[4]['left']['candidate']['interval_x2'] == [18, 34]
+        assert frames[4]['right']['candidate']['interval_x2'] == [24, 32] and frames[4]['candidate_changed']
+        assert frames[13]['output_changed'] and frames[13]['right']['interval_x2'] == [6, 50]
+        assert not frames[24]['candidate_changed']
+        tightened = frames[4]['right']['candidate']['calibration']['tightened']
+        assert {item['exchange'] for item in tightened} == {'ford-4', 'mole-4'}
+        solo = request(base, 'replay', body={**body, 'calibrations': [east]})
+        assert solo['id'] == result['calibrated'] != result['plain']
+        data = request(base, 'evidence', {'run': result['calibrated'], 'at': 13})
+        assert data['frame']['anchor']['at'] == 8
+        assert {item['exchange']['id'] for item in data['anchor_exchanges']} == {'reed-4', 'ford-4', 'mole-4'}
+        # 混合：冲突样本不投票、不改选同来源次优，其余收紧同时生效
+        mixed = [east,
+                 {'id': 'west-a', 'link': 'west', 'from': 0, 'until': 10, 'forward': [2, 4], 'reverse': [2, 4]},
+                 {'id': 'west-b', 'link': 'west', 'from': 0, 'until': 10, 'forward': [0, 1], 'reverse': [4, 6]}]
+        result = request(base, 'calibrate', body={**body, 'calibrations': mixed})
+        frames = {row['at']: row for row in result['frames']}
+        candidate = frames[4]['right']['candidate']
+        assert candidate['interval_x2'] == [24, 28] and candidate['votes'] == 2
+        assert {w['exchange'] for w in candidate['witnesses']} == {'ford-4', 'mole-4', 'buoy-4'}
+        conflict = candidate['calibration']['conflicts'][0]
+        assert conflict['exchange'] == 'reed-4' and conflict['calibrations'] == ['west-a', 'west-b']
+        assert conflict['clash']['kind'] == 'between' and conflict['clash']['calibration'] == 'west-b'
+        data = request(base, 'evidence', {'run': result['calibrated'], 'at': 4})
+        reed = next(view for view in data['sources'] if view['peer']['id'] == 'reed')
+        assert reed['chosen']['id'] == 'reed-4' and reed['chosen']['interval_x2'] is None
+        assert reed['chosen']['calibration']['status'] == 'conflict'
+        frozen = request(base, 'bundle', {'run': result['calibrated']})
+        with instance(root / 'calibrated.sqlite3') as receiver:
+            restored = request(receiver, 'verify', body=frozen)
+            assert restored['replay'] == result['calibrated']
+        # 矛盾标定使共识崩塌：轨迹状态与生效锚点改变
+        collapse = [east, {'id': 'east-d', 'link': 'east', 'from': 0, 'until': 10, 'forward': [6, 8], 'reverse': [0, 2]}]
+        result = request(base, 'calibrate', body={**body, 'calibrations': collapse})
+        frames = {row['at']: row for row in result['frames']}
+        assert frames[4]['left']['state'] == 'locked' and frames[4]['right']['state'] == 'seeking'
+        assert frames[13]['left']['state'] == 'holding' and frames[13]['right']['state'] == 'seeking'
+        exchanges = {item['exchange'] for item in frames[4]['right']['candidate']['calibration']['conflicts']}
+        assert exchanges == {'ford-4', 'mole-4'}
+        # 有效期左闭右开：按交换收集刻度选择生效标定
+        boundary = [
+            {'id': 'east-lo', 'link': 'east', 'from': 0, 'until': 4, 'forward': [3, 6], 'reverse': [3, 6]},
+            {'id': 'east-hi', 'link': 'east', 'from': 4, 'until': 10, 'forward': [4, 7], 'reverse': [4, 7]},
+        ]
+        result = request(base, 'calibrate', body={**body, 'calibrations': boundary})
+        frames = {row['at']: row for row in result['frames']}
+        assert frames[1]['right']['candidate']['interval_x2'] == [24, 32]
+        assert frames[4]['right']['candidate']['interval_x2'] == [26, 30]
+        applied = lambda at: {cal for item in frames[at]['right']['candidate']['calibration']['tightened']
+                              for cal in item['calibrations']}
+        assert applied(1) == {'east-lo'} and applied(4) == {'east-hi'}
+        request(base, 'calibrate', body={**body, 'calibrations': [{**east, 'link': 'nowhere'}]}, expected=400)
+        request(base, 'calibrate', body={**body, 'calibrations': [{**east, 'until': 0}]}, expected=400)
+        request(base, 'calibrate', body={**body, 'calibrations': [{**east, 'forward': [6, 3]}]}, expected=400)
+        request(base, 'replay', body={**body, 'calibrations': []}, expected=400)
+        return '标定收紧、冲突与有效期边界均可复算；冲突样本不投票且不改选'
     run = request(base, 'replay', body=args)
     run_args = {'run': run['id']}
     frames = {frame['at']: frame for frame in run['frames']}

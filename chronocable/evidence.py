@@ -6,7 +6,8 @@ def explain(index, run, at):
     previous = None
     for frame in run['frames']:
         if frame['at'] == at:
-            views = [source_view(index, key, at, run['policy']) for key in index.peers]
+            views = [source_view(index, key, at, run['policy'], run.get('calibrations'))
+                     for key in index.peers]
             anchor = frame['anchor']
             anchor_exchanges = [] if anchor is None else [
                 index.exchange(w['exchange']) for w in anchor['contributors']

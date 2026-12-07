@@ -2,7 +2,7 @@ import {api, fromFile, query} from './http.js';
 import {node} from './format.js';
 import {renderExchange, renderProof} from './proof.js';
 import * as settings from './settings.js';
-import {renderComparison, renderGaps, renderStrip} from './strip.js';
+import {renderCalibration, renderComparison, renderGaps, renderStrip} from './strip.js';
 
 const byId = id => document.getElementById(id);
 const mainPolicy = byId('policy');
@@ -125,6 +125,28 @@ byId('compare').addEventListener('click', () => action(async () => {
   await showRun(await api(query('run', {id: data.left})));
   renderComparison(comparison, data, select);
   status('两套策略已按观测刻度对齐。');
+}));
+const sampleCalibrations = [
+  {id: 'east-a', link: 'east', from: 0, until: 10, forward: [3, 6], reverse: [3, 6]},
+  {id: 'west-a', link: 'west', from: 0, until: 10, forward: [2, 4], reverse: [2, 4]},
+  {id: 'west-b', link: 'west', from: 0, until: 10, forward: [0, 1], reverse: [4, 6]},
+];
+byId('calibration-sample').addEventListener('click', () => {
+  byId('calibrations').value = JSON.stringify(sampleCalibrations, null, 2);
+});
+byId('calibrate').addEventListener('click', () => action(async () => {
+  if (!byId('controls').reportValidity()) { status('请检查策略字段。', true); return; }
+  let calibrations;
+  try {
+    calibrations = JSON.parse(byId('calibrations').value);
+  } catch {
+    status('标定 JSON 无法解析。', true);
+    return;
+  }
+  const data = await api('calibrate', {...input(), policy: settings.read(mainPolicy), calibrations});
+  await showRun(await api(query('run', {id: data.calibrated})));
+  renderCalibration(comparison, data, select);
+  status('标定前后回放已按观测刻度对齐，当前证据来自标定后回放。');
 }));
 captureList.addEventListener('change', () => action(async () => {
   if (!captureList.value) { captureList.value = capture || ''; status('请选择一份已导入录制。'); return; }

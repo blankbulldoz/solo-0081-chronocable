@@ -1,3 +1,4 @@
+from .calibration import calibrations
 from .canonical import digest, fingerprint
 from .indexing import RecordingIndex
 from .policy import policy
@@ -20,9 +21,16 @@ def verify(raw):
     if digest(body) != supplied:
         raise InputError('复核件摘要不符')
     capture = recording(raw['capture'])
-    claimed = fields(raw['replay'], 'id capture ticks policy frames result_digest', '复核件回放')
+    keys = 'id capture ticks policy frames result_digest'
+    if isinstance(raw['replay'], dict) and 'calibrations' in raw['replay']:
+        keys += ' calibrations'
+    claimed = fields(raw['replay'], keys, '复核件回放')
+    cals = None
+    if 'calibrations' in claimed:
+        links = {peer['link'] for peer in capture['peers']}
+        cals = calibrations(claimed['calibrations'], links, capture['horizon'])
     normalized = assemble(digest(capture), RecordingIndex(capture),
-                          ticks(claimed['ticks'], capture['horizon']), policy(claimed['policy']))
+                          ticks(claimed['ticks'], capture['horizon']), policy(claimed['policy']), cals)
     if freeze(capture, normalized)['digest'] != supplied:
         raise InputError('规范化录制或实际回放与复核件不符')
     return capture, normalized

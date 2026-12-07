@@ -2,7 +2,7 @@ import {node, range} from './format.js';
 
 export function drawRanges(container, data) {
   const lines = [
-    ...data.sources.filter(view => view.chosen).map(view => [view.peer.label, view.chosen.interval_x2, '#4c8bb6']),
+    ...data.sources.filter(view => view.chosen && view.chosen.interval_x2).map(view => [view.peer.label, view.chosen.interval_x2, '#4c8bb6']),
     ...data.frame.candidate.peaks_x2.map((interval, index) => [`峰值 ${index + 1}`, interval, '#ad741b']),
   ];
   if (data.frame.interval_x2) lines.push(['实际授时界', data.frame.interval_x2, '#18847b']);

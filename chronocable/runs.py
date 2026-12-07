@@ -4,11 +4,13 @@ from .canonical import digest, json_bytes
 from .values import Missing
 
 
-def assemble(capture_key, index, ticks, policy):
+def assemble(capture_key, index, ticks, policy, calibrations=None):
     from .replay import replay
 
     inputs = {'capture': capture_key, 'ticks': ticks, 'policy': policy}
-    frames = replay(index, ticks, policy)
+    if calibrations is not None:
+        inputs['calibrations'] = calibrations
+    frames = replay(index, ticks, policy, calibrations)
     return {'id': digest(inputs), **inputs, 'frames': frames, 'result_digest': digest(frames)}
 
 

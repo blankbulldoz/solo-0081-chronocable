@@ -39,7 +39,10 @@ h3 { font-size: .9rem; margin: 0 0 .65rem; }
 .rail, .main-track { display: grid; gap: .85rem; min-width: 0; }
 .pane { padding: 1rem; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; box-shadow: 0 2px 6px #132e4410; min-width: 0; }
 label { display: grid; gap: .28rem; font-size: .8rem; font-weight: 600; }
-input:not([type=file]), select { min-width: 0; width: 100%; border: 1px solid #b9cbd9; color: #122d42; background: #fff; padding: .38rem .45rem; border-radius: 4px; }
+input:not([type=file]), select, textarea { min-width: 0; width: 100%; border: 1px solid #b9cbd9; color: #122d42; background: #fff; padding: .38rem .45rem; border-radius: 4px; }
+textarea { font-family: ui-monospace, monospace; font-size: .76rem; resize: vertical; }
+.calibration-actions { display: flex; gap: .4rem; margin-top: .4rem; }
+.calibration-actions button { flex: 1; }
 .policy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .85rem 0; }
 .tick-field { margin-bottom: .75rem; }
 .primary { background: var(--accent); border-color: var(--accent); color: #fff; width: 100%; }
