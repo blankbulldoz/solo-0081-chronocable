@@ -4,9 +4,11 @@
 
 ## 时间与证据
 
-- 录制包含标签、观测上限 `horizon`、配置好的来源和交换。来源有上游相关域及链路标签。每条交换有录制内唯一 ID、归一化收集刻度和响应状态；`reply` 还带客户端发送 t1、服务端接收 t2、服务端发送 t3、客户端收件 t4 四个整数微秒数及上游误差界。只对同一时钟域的前后时间点要求单调。观测刻度与时钟域时间戳独立。录制有 `format: 1`。
+- 录制包含标签、观测上限 `horizon`、配置好的来源和交换。来源有上游相关域及链路标签。每条交换有录制内唯一 ID、归一化收集刻度和响应状态；`reply` 还带客户端发送 t1、服务端接收 t2、服务端发送 t3、客户端收件 t4 四个整数微秒数及上游误差界。只对同一时钟域的前后时间点要求单调。观测刻度与时钟域时间戳独立。录制有 `format: 1`。交换可另带可选字符串字段 `batch`（接受 `batch_id` 别名，归一化统一为 `batch`），把一次现场探测中的多次重试关联到同一探测批次；完全不带批次的历史录制与交换继续按原合同处理，回放指纹不变。
 - 计算两倍往返延时 `2*((t4-t1)-(t3-t2))` 和两倍偏移 `(t2-t1)+(t3-t4)`。区间半径为实际往返延时的一半加上游误差界。API 的 `x2` 字段使用半微秒整数单位。来源过滤把所选交换的误差界按年龄再扩大。无响应、上游未同步、负往返延时分别留证。
-- 给定刻度，先取每个来源已收集的最后 `window` 个交换，等刻度按交换 ID 升序。失败交换也占窗口。年龄严格小于 `fresh` 的合格交换中选最小往返延时，其次收集刻度更新，仍相同时 ID 字典序更小。
+- 给定刻度，对不带批次的来源先取已收集的最后 `window` 个交换，等刻度按交换 ID 升序。失败交换也占窗口。年龄严格小于 `fresh` 的合格交换中选最小往返延时，其次收集刻度更新，仍相同时 ID 字典序更小。
+- 带批次的来源按批次取样：同一来源的一个探测批次（含批内全部重试与失败尝试）只占一个 `window` 名额，此时 `window` 是批次数。批次次序以各批最早收集刻度（首次被观测到的刻度）升序为准，同刻按批次 ID 字典序确定；只计首次观测刻度不晚于查询刻度的批次，取次序最新的 `window` 批入窗。批次次序锚定首次观测，补报不刷新次序：已挤出批次之后收到的补报不能跳回窗口。窗内同批可用响应仍按各自收集刻度算新鲜度，并沿用延时、更新刻度、ID 字典序规则竞争出批代表；来源代表在所有在窗合格响应中按同一规则产生。只有失败或全部到期的批次同样占位但不产出代表。
+- 来源详情（`GET /api/source` 与证据页）在批次模式返回按批分组的窗口行、批次名额摘要、`outside_window` 窗口外补报和 `rejections` 落选清单，原因码覆盖 `intra_batch_retry`（批内重试落选）、`late_report_outside_window`（窗口外补报不跳回）、`batch_evicted`（批次已挤出）、`freshness_expired`（按自身收集刻度刚到期）、`response_unavailable`（失败占位）、`cross_batch_rank`（跨批排序落后），每条附交换、批次、刻度与中文理据。事件录制 `examples/batch-probe.json` 与 `python3 -m tools.batchcheck` 核对这些落选变化在同刻传到共识见证与锚点，并回归无批次示例的指纹与复核件读回。
 - 各来源贡献闭区间。某点票数等于在该点覆盖的不同相关域数；同域多个来源留下各自见证，最多贡献一票。票数峰值达到 `quorum` 且仅有一个连通的峰值区间时才给出共识，单点合法。准则用于离线复核，报文身份、认证、发包、内核调钟和完整 NTP 时钟算法在模型边界之外。四时间戳计算背景见 RFC 5905 §8，来源独立性背景见 RFC 8633 §3.2。
 
 ## 重放、对照与交接
@@ -17,4 +19,4 @@
 
 ## 职责与接口
 
-`recording / peers / exchanges / values` 管录制合同；`measurement / filtering / intervals` 负责时间戳计算与窗口证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。
+`recording / peers / exchanges / values` 管录制合同；`measurement / indexing / filtering / intervals` 负责时间戳计算、交换与批次窗口索引及选样证据；`quorum / witnesses` 负责相关域和交集；`policy / timeline / discipline / replay` 负责策略时间轴；`compare / evidence / gaps` 提炼复核视图；`store / captures / runs` 持久化；`canonical / bundle / reports` 支撑复算交接；`service / routes / server / pages` 服务浏览器和 HTTP。README 列出运行及生产流程验证。自动化测试套件延后。

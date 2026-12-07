@@ -24,3 +24,31 @@ th { background: #eff5f9; color: #2f4c62; }
 .token-button { border: 0; background: none; color: #155780; text-decoration: underline; padding: .1rem .16rem; font: inherit; }
 .exchange { padding: .8rem; margin-top: .75rem; background: #eff5f9; border-radius: 4px; overflow-wrap: anywhere; }
 .exchange p { margin: .25rem 0; font-size: .83rem; }
+
+/* Probe-batch window evidence and rejection explanations */
+.evidence-line { display: flex; flex-wrap: wrap; align-items: center; gap: .18rem .35rem; font-size: .78rem; margin: .12rem 0; }
+.batch-evidence { display: grid; gap: .4rem; min-width: 15rem; }
+.batch-group { border-left: 3px solid #80adc8; background: #f3f8fc; border-radius: 0 4px 4px 0; padding: .32rem .5rem .38rem; }
+.batch-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; font-size: .75rem; color: #41607a; margin-bottom: .18rem; }
+.batch-head strong { color: #102a43; font-size: .8rem; }
+.outside-group { border-left-color: #b08a3e; background: #fbf5e9; }
+.outside-head strong { color: #835b12; }
+.tag { display: inline-block; font-size: .66rem; font-weight: 700; line-height: 1.5; padding: 0 .4rem; border-radius: 999px; border: 1px solid transparent; }
+.tag-winner { color: #0a675d; background: #e2f3ef; border-color: #9ccfc6; }
+.tag-chosen { color: #175b87; background: #e6f2fb; border-color: #9dbdd8; }
+.reject-badge { display: inline-block; font-size: .66rem; font-weight: 700; line-height: 1.5; padding: 0 .42rem; border-radius: 999px; border: 1px solid; white-space: nowrap; }
+.reject-retry { color: #7a5200; background: #f6e7c8; border-color: #d9b877; }
+.reject-rank { color: #33566f; background: #e7eef5; border-color: #b9cbd9; }
+.reject-expired { color: #9a4b12; background: #fdeede; border-color: #e3b48f; }
+.reject-failed { color: #9a2728; background: #f7e2e2; border-color: #d9a7a7; }
+.reject-late { color: #174a7c; background: #e8f0fb; border-color: #9db8d6; }
+.reject-evicted { color: #5b3d86; background: #efeaf7; border-color: #c3b3dd; }
+.batch-explain { margin-top: .85rem; padding-top: .6rem; border-top: 1px solid var(--line); }
+.batch-explain h3 { margin: 0 0 .4rem; }
+.batch-explain .reject-group { margin: .3rem 0; padding: .2rem 0; border-top: 0; font-size: .82rem; }
+.batch-explain .reject-group > summary { font-weight: 650; color: var(--accent); cursor: pointer; }
+.reject-list { display: grid; gap: .28rem; margin: .35rem 0 .2rem; }
+.reject-entry { margin: 0; font-size: .79rem; color: #33495c; line-height: 1.5; }
+.reject-source { color: var(--muted); font-weight: 700; }
+.anchor-line { margin-top: .6rem; font-size: .83rem; }
+.mast-actions { flex-wrap: wrap; justify-content: flex-end; }

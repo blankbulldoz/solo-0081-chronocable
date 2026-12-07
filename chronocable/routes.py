@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from urllib.parse import parse_qs, urlsplit
 
 from .canonical import decode, json_bytes
-from .paths import EXAMPLE
+from .paths import BATCH_EXAMPLE, EXAMPLE
 from .policy import DEFAULT
 from .values import InputError, Missing, fields
 
@@ -40,6 +40,8 @@ def get(service, raw_url):
         return json_reply(service.list())
     if path == '/api/example':
         return Reply(EXAMPLE.read_bytes())
+    if path == '/api/batch-example':
+        return Reply(BATCH_EXAMPLE.read_bytes())
     if path == '/api/defaults':
         return json_reply(DEFAULT)
     if path == '/api/capture':

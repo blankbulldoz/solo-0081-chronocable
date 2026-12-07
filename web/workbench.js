@@ -145,6 +145,21 @@ byId('example').addEventListener('click', () => action(async () => {
   await showRun(await api('replay', {...input(), policy: defaults}));
   status('示例已载入并计算。');
 }));
+byId('batch-example').addEventListener('click', () => action(async () => {
+  // The batch scenario is posted as raw text so every integer stays exact.
+  const example = await fetch('/api/batch-example');
+  const response = await fetch('/api/captures', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: await example.text()});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error);
+  await list();
+  await choose(data.id, false);
+  tickInput.value = '1, 2, 4, 6, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 28, 33, 36, 40, 44, 48, 50';
+  const defaults = await api('defaults');
+  const batchPolicy = {...defaults, window: 3, fresh: 8, hold: 15};
+  settings.setPolicy(mainPolicy, batchPolicy);
+  await showRun(await api('replay', {capture, ticks: settings.ticks(tickInput), policy: settings.read(mainPolicy)}));
+  status('批次核对示例已计算：点刻度 16 看窗口外补报与刚到期解释，点 22 看落选传到共识和锚点。');
+}));
 byId('capture-file').addEventListener('change', event => action(async () => {
   const data = await fromFile(event.target);
   if (!data) { status(''); return; }

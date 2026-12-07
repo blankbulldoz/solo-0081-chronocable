@@ -1,0 +1,258 @@
+{
+  "format": 1,
+  "label": "探测批次重试风暴与补报核对录制",
+  "horizon": 60,
+  "peers": [
+    {
+      "id": "alpha",
+      "label": "北口探测源",
+      "upstream": "dom-a",
+      "link": "la"
+    },
+    {
+      "id": "beta",
+      "label": "南口参照源",
+      "upstream": "dom-b",
+      "link": "lb"
+    }
+  ],
+  "exchanges": [
+    {
+      "id": "a-old",
+      "source": "alpha",
+      "at": 1,
+      "status": "reply",
+      "t1": 10010001,
+      "t2": 10010002,
+      "t3": 10010004,
+      "t4": 10010005,
+      "upstream_error": 0,
+      "batch": "b-old"
+    },
+    {
+      "id": "a-mid",
+      "source": "alpha",
+      "at": 4,
+      "status": "reply",
+      "t1": 10040002,
+      "t2": 10040003,
+      "t3": 10040005,
+      "t4": 10040006,
+      "upstream_error": 0,
+      "batch": "b-mid"
+    },
+    {
+      "id": "a-fresh",
+      "source": "alpha",
+      "at": 8,
+      "status": "reply",
+      "t1": 10080003,
+      "t2": 10080004,
+      "t3": 10080006,
+      "t4": 10080007,
+      "upstream_error": 0,
+      "batch": "b-fresh"
+    },
+    {
+      "id": "a-r1",
+      "source": "alpha",
+      "at": 10,
+      "status": "reply",
+      "t1": 10100004,
+      "t2": 10100009,
+      "t3": 10100011,
+      "t4": 10100016,
+      "upstream_error": 0,
+      "batch": "b-storm"
+    },
+    {
+      "id": "a-r2",
+      "source": "alpha",
+      "at": 11,
+      "status": "reply",
+      "t1": 10110005,
+      "t2": 10110008,
+      "t3": 10110010,
+      "t4": 10110013,
+      "upstream_error": 0,
+      "batch": "b-storm"
+    },
+    {
+      "id": "a-r3",
+      "source": "alpha",
+      "at": 12,
+      "status": "timeout",
+      "batch": "b-storm"
+    },
+    {
+      "id": "a-r4",
+      "source": "alpha",
+      "at": 13,
+      "status": "reply",
+      "t1": 10130007,
+      "t2": 10130010,
+      "t3": 10130012,
+      "t4": 10130015,
+      "upstream_error": 0,
+      "batch": "b-storm"
+    },
+    {
+      "id": "a-r5",
+      "source": "alpha",
+      "at": 14,
+      "status": "reply",
+      "t1": 10140008,
+      "t2": 10140010,
+      "t3": 10140012,
+      "t4": 10140014,
+      "upstream_error": 0,
+      "batch": "b-storm"
+    },
+    {
+      "id": "a-old-late",
+      "source": "alpha",
+      "at": 16,
+      "status": "reply",
+      "t1": 10160009,
+      "t2": 10160009,
+      "t3": 10160011,
+      "t4": 10160011,
+      "upstream_error": 0,
+      "batch": "b-old"
+    },
+    {
+      "id": "a-rec",
+      "source": "alpha",
+      "at": 24,
+      "status": "reply",
+      "t1": 10240010,
+      "t2": 10240011,
+      "t3": 10240013,
+      "t4": 10240014,
+      "upstream_error": 0,
+      "batch": "b-rec"
+    },
+    {
+      "id": "a-back",
+      "source": "alpha",
+      "at": 48,
+      "status": "reply",
+      "t1": 10480011,
+      "t2": 10480012,
+      "t3": 10480014,
+      "t4": 10480015,
+      "upstream_error": 0,
+      "batch": "b-back"
+    },
+    {
+      "id": "b-1",
+      "source": "beta",
+      "at": 1,
+      "status": "reply",
+      "t1": 10010020,
+      "t2": 10010021,
+      "t3": 10010023,
+      "t4": 10010024,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-4",
+      "source": "beta",
+      "at": 4,
+      "status": "reply",
+      "t1": 10040021,
+      "t2": 10040022,
+      "t3": 10040024,
+      "t4": 10040025,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-8",
+      "source": "beta",
+      "at": 8,
+      "status": "reply",
+      "t1": 10080022,
+      "t2": 10080023,
+      "t3": 10080025,
+      "t4": 10080026,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-12",
+      "source": "beta",
+      "at": 12,
+      "status": "reply",
+      "t1": 10120023,
+      "t2": 10120024,
+      "t3": 10120026,
+      "t4": 10120027,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-16",
+      "source": "beta",
+      "at": 16,
+      "status": "reply",
+      "t1": 10160024,
+      "t2": 10160025,
+      "t3": 10160027,
+      "t4": 10160028,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-20",
+      "source": "beta",
+      "at": 20,
+      "status": "reply",
+      "t1": 10200025,
+      "t2": 10200026,
+      "t3": 10200028,
+      "t4": 10200029,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-22",
+      "source": "beta",
+      "at": 22,
+      "status": "reply",
+      "t1": 10220026,
+      "t2": 10220027,
+      "t3": 10220029,
+      "t4": 10220030,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-24",
+      "source": "beta",
+      "at": 24,
+      "status": "reply",
+      "t1": 10240027,
+      "t2": 10240028,
+      "t3": 10240030,
+      "t4": 10240031,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-48",
+      "source": "beta",
+      "at": 48,
+      "status": "reply",
+      "t1": 10480028,
+      "t2": 10480029,
+      "t3": 10480031,
+      "t4": 10480032,
+      "upstream_error": 0
+    },
+    {
+      "id": "b-50",
+      "source": "beta",
+      "at": 50,
+      "status": "reply",
+      "t1": 10500029,
+      "t2": 10500030,
+      "t3": 10500032,
+      "t4": 10500033,
+      "upstream_error": 0
+    }
+  ]
+}

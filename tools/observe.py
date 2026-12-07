@@ -141,6 +141,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('workflow')
     args = parser.parse_args()
+    if args.workflow == 'batch':
+        # Probe-batch sampling scenario lives in tools.batchcheck.
+        from tools.batchcheck import main as batch_main
+        batch_main()
+        return
     with TemporaryDirectory(prefix='chronocable-observe-') as name:
         root = Path(name)
         with instance(root / 'origin.sqlite3') as base:

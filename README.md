@@ -38,6 +38,7 @@ python3 -m chronocable --port 8784 --db state/chronocable.sqlite3
 python3 -m compileall -q chronocable tools
 python3 -m tools.observe replay
 python3 -m tools.observe restore
+python3 -m tools.batchcheck
 ```
 
-`tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。可选操作及验证入口在 `.project-runtime.json`。自动化测试套件延后。
+`tools.observe` 使用临时数据库和动态分配的本机端口，从 HTTP 入口观察合成录制的生产工作流。`tools.batchcheck` 用 `examples/batch-probe.json`（批内重试风暴、窗口外补报、刚到期三类事件）核对按批次取样、落选解释、落选变化传到共识与锚点的刻度，以及无批次示例的指纹和复核件回归。可选操作及验证入口在 `.project-runtime.json`。自动化测试套件延后。

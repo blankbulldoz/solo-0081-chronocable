@@ -27,6 +27,21 @@ def identifier(value, label):
     return value
 
 
+def batch_identifier(value, label):
+    """Probe batch association on an exchange.
+
+    Batch ids share the slug convention of other identities but may be supplied
+    as any short non-empty token; the canonical ordering tie-break is the
+    lexicographic order of the normalized id.
+    """
+    if not isinstance(value, str):
+        raise InputError(f'{label}应为批次 ID 字符串')
+    value = value.strip()
+    if not 1 <= len(value) <= 64 or any(ord(char) < 32 for char in value):
+        raise InputError(f'{label}需要 1 至 64 个非控制字符')
+    return value
+
+
 def text(value, label):
     if not isinstance(value, str) or not 1 <= len(value.strip()) <= 80:
         raise InputError(f'{label}需要 1 至 80 个字符')

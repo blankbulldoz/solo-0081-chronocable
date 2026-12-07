@@ -1,15 +1,32 @@
-from .values import InputError, array, fields, identifier, integer, unique
+from .values import (InputError, array, batch_identifier, identifier, integer,
+                     unique)
+
+BATCH_OPTIONAL = ('batch', 'batch_id')
 
 
 def exchanges(raw, peers, horizon):
     rows = []
     for item in array(raw, 1, 20000, '交换'):
-        status = item.get('status') if isinstance(item, dict) else None
+        if not isinstance(item, dict):
+            raise InputError('交换需为对象')
+        status = item.get('status')
         keys = 'id source at status'
         if status == 'reply':
             keys += ' t1 t2 t3 t4 upstream_error'
-        fields(item, keys, '交换')
+        required = set(keys.split())
+        present = set(item)
+        if not required <= present or not present <= required | set(BATCH_OPTIONAL):
+            raise InputError(f'交换需包含且仅包含：{keys}；可另带 batch 探测批次')
+        batch_value = item.get('batch', item.get('batch_id'))
+        if ('batch' in item and 'batch_id' in item
+                and item['batch'] is not None and item['batch_id'] is not None
+                and item['batch'] != item['batch_id']):
+            raise InputError('交换的 batch 与 batch_id 指向不同探测批次')
         row = dict(item)
+        row.pop('batch_id', None)
+        row.pop('batch', None)
+        if batch_value is not None:
+            row['batch'] = batch_identifier(batch_value, '探测批次')
         row['id'] = identifier(row['id'], '交换 ID')
         row['source'] = identifier(row['source'], '交换来源')
         if row['source'] not in peers:
